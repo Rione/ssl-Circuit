@@ -35,10 +35,10 @@ typedef struct {
   union {
     struct {
       uint8_t mode : 5;
-      bool emergencyStop : 1;
-      bool charge_state : 1; // 1.切替、0.切替なし
-      bool kick : 1;         // キック
-    };
+      uint8_t emergencyStop : 1;
+      uint8_t charge_state : 1; // 1.切替、0.切替なし
+      uint8_t kick : 1;         // キック
+    } __attribute__((packed));
     uint8_t data;
   } modeStatus;
   uint8_t testCommand = 0; // 新規追加: テストコマンド
@@ -94,6 +94,7 @@ public:
   // フラグ
   bool changeFlag_overMode = true; // モード切り替えのフラグ
   bool homeFlag = false;           // ホーム画面遷移のフラグ
+  uint32_t dischargeTime = 0;      // 放電アニメーション用タイマー
 
 private:
 };

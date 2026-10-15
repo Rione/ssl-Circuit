@@ -24,9 +24,11 @@ TestMode::TestMode(char letter, const char name[], UiKit *uiPtr,
   btnMotorTest = new TEXT_BUTTON(&ui->display, &ui->touch, startX + bw + gapX,
                                  startY + bh + gapY, bw, bh, "Motor Test",
                                  btnBg, ui->colFg);
-  btnCharge = new TEXT_BUTTON(&ui->display, &ui->touch, startX,
-                              startY + 2 * (bh + gapY), bw, bh, "Charge", btnBg,
-                              ui->colFg);
+
+  uint16_t eStopBg = ui->display.sprite->color565(248, 215, 218);
+  btnEStop = new TEXT_BUTTON(&ui->display, &ui->touch, startX,
+                             startY + 2 * (bh + gapY), bw, bh, "E-Stop", eStopBg,
+                             ui->colError);
   btnDischarge = new TEXT_BUTTON(&ui->display, &ui->touch, startX + bw + gapX,
                                  startY + 2 * (bh + gapY), bw, bh, "Discharge",
                                  btnBg, ui->colFg);
@@ -39,9 +41,6 @@ static uint32_t kickTime = 0;
 static uint32_t chipKickTime = 0;
 
 void TestMode::displaySet() {
-  static bool prevChargeState = false;
-  static uint8_t prevChargeVal = 255;
-
   if (ui->changeFlag_overMode) {
     drawUI();
   }
@@ -59,6 +58,7 @@ void TestMode::displaySet() {
   bool needsRedrawMotor = false;
   bool needsRedrawKick = false;
   bool needsRedrawChip = false;
+  bool needsRedrawDischarge = false;
 
   uint16_t expectedDribblerBg = isDribblerOn ? ui->colPrimary : defaultBtnBg;
   if (btnDribbler->bg != expectedDribblerBg) {
@@ -90,64 +90,23 @@ void TestMode::displaySet() {
     needsRedrawChip = true;
   }
 
+  bool isDischargeOn = (currentMillis - ui->dischargeTime <= 750) && ui->dischargeTime > 0;
+  uint16_t expectedDischargeBg = isDischargeOn ? ui->colPrimary : defaultBtnBg;
+  if (btnDischarge->bg != expectedDischargeBg) {
+    btnDischarge->bg = expectedDischargeBg;
+    btnDischarge->fg = isDischargeOn ? ui->colBg : ui->colFg;
+    needsRedrawDischarge = true;
+  }
+
   if (needsRedrawDribbler && !ui->changeFlag_overMode) btnDribbler->draw(false);
   if (needsRedrawMotor && !ui->changeFlag_overMode) btnMotorTest->draw(false);
   if (needsRedrawKick && !ui->changeFlag_overMode) btnKick->draw(false);
   if (needsRedrawChip && !ui->changeFlag_overMode) btnChipKick->draw(false);
+  if (needsRedrawDischarge && !ui->changeFlag_overMode) btnDischarge->draw(false);
 
   // いずれかのボタンが再描画された場合は画面を更新する
-  if ((needsRedrawDribbler || needsRedrawMotor || needsRedrawKick || needsRedrawChip) && !ui->changeFlag_overMode) {
+  if ((needsRedrawDribbler || needsRedrawMotor || needsRedrawKick || needsRedrawChip || needsRedrawDischarge) && !ui->changeFlag_overMode) {
     ui->display.publish(0, 0);
-  }
-
-  bool chargeStateChanged = (ui->info.capaData.chargeState != prevChargeState) || ui->changeFlag_overMode;
-  bool chargeValChanged = (ui->info.capaData.chargeVal != prevChargeVal) || ui->changeFlag_overMode;
-
-  if (chargeStateChanged) {
-    prevChargeState = ui->info.capaData.chargeState;
-    uint16_t defaultBtnBg = ui->display.sprite->color565(248, 249, 250);
-
-    if (prevChargeState) {
-      btnCharge->bg = ui->colError; // 充電中は赤色
-      btnCharge->fg = ui->colBg;    // 白文字
-      btnDischarge->bg = defaultBtnBg;
-      btnDischarge->fg = ui->colFg;
-    } else {
-      btnCharge->bg = defaultBtnBg;
-      btnCharge->fg = ui->colFg;
-      btnDischarge->bg = ui->colPrimary; // 放電中（非充電中）は青色
-      btnDischarge->fg = ui->colBg;      // 白文字
-    }
-
-    btnCharge->draw(false);
-    btnDischarge->draw(false);
-  }
-
-  if (chargeValChanged || chargeStateChanged) {
-    prevChargeVal = ui->info.capaData.chargeVal;
-    
-    // ボタンのテキストを動的に更新する
-    static char chargeBtnText[16];
-    snprintf(chargeBtnText, sizeof(chargeBtnText), "Chg %d%%", prevChargeVal);
-    btnCharge->text = chargeBtnText;
-
-    uint16_t color = ui->colSuccess;
-    if (prevChargeVal < 80)
-      color = ui->colWarning;
-    if (prevChargeVal < 30)
-      color = ui->colError;
-
-    // もしボタンの背景が赤(colError)の場合、%の色が見えづらくなる可能性があるので白にする
-    if (prevChargeState) {
-        color = ui->colBg; // 白
-    }
-    
-    btnCharge->fg = color;
-    btnCharge->draw(false);
-  }
-
-  if (chargeStateChanged || chargeValChanged) {
-      ui->display.publish(0, 0);
   }
 }
 
@@ -158,7 +117,7 @@ void TestMode::drawUI() {
   btnKick->draw(false);
   btnChipKick->draw(false);
   btnMotorTest->draw(false);
-  btnCharge->draw(false);
+  btnEStop->draw(false);
   btnDischarge->draw(false);
 
   ui->display.publish(0, 0);
@@ -170,7 +129,7 @@ void TestMode::determine() {
   btnKick->updateState();
   btnChipKick->updateState();
   btnMotorTest->updateState();
-  btnCharge->updateState();
+  btnEStop->updateState();
   btnDischarge->updateState();
 
   if (btnDribbler->determine()) {
@@ -218,15 +177,18 @@ void TestMode::determine() {
       media->setBuzzerType(playType::NOTIFY);
     }
   }
-  if (btnCharge->determine()) {
-    ui->info.modeStatus.charge_state = 1;
+  if (btnEStop->determine()) {
+    isDribblerOn = false;
+    isMotorTestOn = false;
+    ui->info.modeStatus.emergencyStop = 1;
     ui->stmSendSerial(&ui->info);
-    ui->info.modeStatus.charge_state = 0;
-    media->setBuzzerType(playType::NOTIFY);
+    ui->info.modeStatus.emergencyStop = 0;
+    media->setBuzzerType(playType::SUCCESS);
   }
   if (btnDischarge->determine()) {
     isDribblerOn = false;
     isMotorTestOn = false;
+    ui->dischargeTime = millis();
     ui->info.testCommand = 5; // CMD_DISCHARGE
     ui->stmSendSerial(&ui->info);
     ui->info.testCommand = 0;

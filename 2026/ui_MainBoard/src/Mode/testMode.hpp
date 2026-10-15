@@ -18,7 +18,7 @@ class TestMode : public Mode {
     TEXT_BUTTON *btnKick;
     TEXT_BUTTON *btnChipKick;
     TEXT_BUTTON *btnMotorTest;
-    TEXT_BUTTON *btnCharge;
+    TEXT_BUTTON *btnEStop;
     TEXT_BUTTON *btnDischarge;
 };
 

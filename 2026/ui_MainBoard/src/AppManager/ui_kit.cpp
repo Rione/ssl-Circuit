@@ -65,27 +65,33 @@ void UiKit::sidebarTouchUpdate() {
     if (touch.point.x < 72) {
       // Sensor Tab (Y: 44-108)
       if (touch.point.y >= 44 && touch.point.y <= 108) {
-        if (info.modeStatus.mode != 0) {
-          info.modeStatus.mode = 0;
-          changeFlag_overMode = true;
-          media.setBuzzerType(playType::NOTIFY);
-        }
+        info.modeStatus.mode = 0;
+        changeFlag_overMode = true;
+        media.setBuzzerType(playType::NOTIFY);
       }
       // Test Tab (Y: 116-180)
       else if (touch.point.y >= 116 && touch.point.y <= 180) {
-        if (info.modeStatus.mode != 1) {
-          info.modeStatus.mode = 1;
-          changeFlag_overMode = true;
+        info.modeStatus.mode = 1;
+        changeFlag_overMode = true;
+        media.setBuzzerType(playType::NOTIFY);
+      }
+      // Charge / Discharge Toggle Button (Y: 188-236) [ON/OFF トグル]
+      else if (touch.point.y >= 188 && touch.point.y <= 236) {
+        bool isCharged = (info.capaData.chargeState != 0) || (info.capaData.chargeVal > 15);
+        if (isCharged) {
+          // すでに充電中または充電されている場合は放電 (OFF)
+          dischargeTime = millis();
+          info.testCommand = 5; // CMD_DISCHARGE
+          stmSendSerial(&info);
+          info.testCommand = 0;
+          media.setBuzzerType(playType::NOTIFY);
+        } else {
+          // 未充電・放電済みの場合は充電開始 (ON)
+          info.modeStatus.charge_state = 1;
+          stmSendSerial(&info);
+          info.modeStatus.charge_state = 0;
           media.setBuzzerType(playType::NOTIFY);
         }
-      }
-      // E-Stop (Y: 188-236)
-      else if (touch.point.y >= 188 && touch.point.y <= 236) {
-        info.modeStatus.emergencyStop = 1;
-        stmSendSerial(&info);
-        info.modeStatus.emergencyStop = 0;
-        media.setBuzzerType(playType::SUCCESS); // or alarm
-                                                // Flash background or something
       }
     }
   }
@@ -243,13 +249,85 @@ void UiKit::infoTab(bool forceUpdate) {
     display.sprite->setTextColor(info.modeStatus.mode == 1 ? colBg : colFg);
     display.sprite->drawString("Test", 36, 148);
 
-    // E-Stop (邱頑･蛛懈ｭ｢ - at the bottom)
-    uint16_t eStopBg =
-        display.sprite->color565(248, 215, 218); // Light red background
-    display.sprite->fillRoundRect(4, 188, 64, 48, 4, eStopBg);
-    display.sprite->drawRoundRect(4, 188, 64, 48, 4, colError);
-    display.sprite->setTextColor(colError);
-    display.sprite->drawString("E-Stop", 36, 212);
+    display.publish(0, 0);
+  }
+
+  // 3. サイドバーのChargeボタン描画（充電状態・残量・放電動作変化時に常時更新）
+  static bool prevSidebarChargeState = false;
+  static uint8_t prevSidebarChargeVal = 255;
+  static bool prevIsDischarging = false;
+
+  bool isDischarging = (millis() - dischargeTime <= 750) && (dischargeTime > 0);
+  bool chargeSidebarChanged = (info.capaData.chargeState != prevSidebarChargeState) ||
+                              (info.capaData.chargeVal != prevSidebarChargeVal) ||
+                              (isDischarging != prevIsDischarging) ||
+                              changeFlag_overMode || forceUpdate;
+
+  if (chargeSidebarChanged) {
+    prevSidebarChargeState = info.capaData.chargeState;
+    prevSidebarChargeVal = info.capaData.chargeVal;
+    prevIsDischarging = isDischarging;
+
+    uint16_t chgBg = colMuted;
+    uint16_t chgBorder = colBorder;
+    uint16_t chgFg = colFg;
+
+    if (isDischarging) {
+      // 放電動作中: 青色 (Discharging)
+      chgBg = colPrimary;
+      chgBorder = colPrimary;
+      chgFg = colBg;
+    } else if (info.capaData.chargeState) {
+      // ① チャージ中: 赤色 (Charging - ON)
+      chgBg = colError;
+      chgBorder = colError;
+      chgFg = colBg;
+    } else if (info.capaData.chargeVal >= 90) {
+      // ② チャージ完了: 緑色 (Ready - ON)
+      chgBg = colSuccess;
+      chgBorder = colSuccess;
+      chgFg = colBg;
+    } else {
+      // ③ 未充電・放電状態: 灰色 (Safe - OFF)
+      chgBg = colMuted;
+      chgBorder = colBorder;
+      chgFg = colFg;
+    }
+
+    display.sprite->fillRoundRect(4, 188, 64, 48, 4, chgBg);
+    display.sprite->drawRoundRect(4, 188, 64, 48, 4, chgBorder);
+    display.sprite->setTextDatum(MC_DATUM);
+    display.sprite->setTextColor(chgFg, chgBg);
+
+    if (isDischarging) {
+      display.sprite->setTextFont(1);
+      display.sprite->drawString("DISCHG", 36, 201);
+      display.sprite->setTextFont(2);
+      display.sprite->drawString("OFF", 36, 221);
+    } else if (info.capaData.chargeState) {
+      display.sprite->setTextFont(1);
+      display.sprite->drawString("CHARGING", 36, 201);
+      display.sprite->setTextFont(2);
+      display.sprite->drawString(String(info.capaData.chargeVal) + "%", 36, 221);
+    } else if (info.capaData.chargeVal >= 90) {
+      display.sprite->setTextFont(1);
+      display.sprite->drawString("READY", 36, 201);
+      display.sprite->setTextFont(2);
+      display.sprite->drawString(String(info.capaData.chargeVal) + "%", 36, 221);
+    } else {
+      if (info.capaData.chargeVal > 15) {
+        display.sprite->setTextFont(1);
+        display.sprite->drawString("HOLD", 36, 201);
+        display.sprite->setTextFont(2);
+        display.sprite->drawString(String(info.capaData.chargeVal) + "%", 36, 221);
+      } else {
+        display.sprite->setTextFont(1);
+        display.sprite->drawString("CHARGE", 36, 201);
+        display.sprite->setTextFont(2);
+        display.sprite->drawString("OFF", 36, 221);
+      }
+    }
+    display.sprite->setTextFont(1);
 
     display.publish(0, 0);
   }
