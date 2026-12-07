@@ -1,0 +1,4 @@
+(version 1)
+(rule "D9 NC - D9 anode"
+	(constraint clearance (min 0.5mm))
+	(condition "(A.NetName == 'unconnected-(D9-NC-Pad1)' && B.NetName == 'Net-(D9-A)') || (B.NetName == 'unconnected-(D9-NC-Pad1)' && A.NetName == 'Net-(D9-A)')"))
