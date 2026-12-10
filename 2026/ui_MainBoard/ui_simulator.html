@@ -133,7 +133,7 @@
                 <span id="md-3" class="text-[#1D1D1F]">3 OK</span>
                 <span id="md-4" class="text-[#1D1D1F]">4 OK</span>
                 <div class="flex items-center gap-1.5">
-                  <span id="md-imu" class="text-[#1D1D1F]">IMU OK</span>
+                  <span id="md-imu" class="text-[#86868B]">IMU --</span>
                   <!-- Small Blue Ball Indicator Dot (Visible in both Sensor & Test modes) -->
                   <div id="hdr-ball-dot" class="w-2 h-2 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/50 transition-all duration-200"></div>
                 </div>
@@ -186,15 +186,15 @@
                 <div class="flex-1 flex flex-col justify-between h-full py-0.5">
                   <div class="flex items-center justify-between">
                     <span class="text-[9px] font-bold tracking-wider text-[#86868B] uppercase">ACCEL / IMU</span>
-                    <span id="txt-imu-badge" class="text-[10px] font-black tracking-wide text-[#86868B] px-1.5 py-0.2 rounded-full bg-neutral-100 border border-black/10">IDLE</span>
+                    <span id="txt-imu-badge" class="text-[10px] font-black tracking-wide text-[#86868B] px-1.5 py-0.2 rounded-full bg-neutral-100 border border-black/10">NO IMU</span>
                   </div>
                   <div class="flex items-baseline justify-between font-mono-num text-xs font-bold text-[#1D1D1F]">
-                    <span>X: <span id="txt-imu-ax">+0.00</span></span>
-                    <span>Y: <span id="txt-imu-ay">+0.00</span></span>
+                    <span>X: <span id="txt-imu-ax">---</span></span>
+                    <span>Y: <span id="txt-imu-ay">---</span></span>
                   </div>
                   <div class="flex items-center justify-between text-[9px] font-semibold text-[#86868B]">
-                    <span>Total: <span id="txt-imu-g" class="font-mono-num text-[#1D1D1F]">0.00 G</span></span>
-                    <span id="txt-imu-status-sub" class="text-[#86868B]">Stationary</span>
+                    <span><span id="txt-imu-g" class="font-mono-num text-[#86868B]">---</span></span>
+                    <span id="txt-imu-status-sub" class="text-[#86868B]"></span>
                   </div>
                 </div>
               </div>
@@ -228,13 +228,28 @@
 
             <!-- Tab Content: Test -->
             <div id="view-test" class="flex-1 flex flex-col justify-between pt-1 hidden">
-              <!-- Capacitor Status Header -->
-              <div class="px-1 flex items-baseline justify-between">
-                <div>
-                  <div id="txt-test-capheader" class="text-xs font-black tracking-wide text-[#1D1D1F]">CAP 0% · SAFE</div>
+              <!-- Capacitor Status + Mini 2D Accel G-Meter -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div id="txt-test-capheader" class="text-[11px] font-black tracking-tight text-[#1D1D1F]">CAP 0% SAFE</div>
                   <div id="txt-test-capsub" class="text-[9px] font-bold text-[#86868B]">Not charged</div>
                 </div>
-                <span class="text-[10px] font-semibold text-[#86868B]">Standby</span>
+
+                <div id="card-test-imu" class="apple-glass rounded-2xl px-2 py-1 flex items-center gap-2 h-[38px] w-[118px] shrink-0 transition-all">
+                  <div class="relative w-7 h-7 rounded-full border border-black/15 flex items-center justify-center bg-black/[0.02] shrink-0 overflow-hidden">
+                    <div class="absolute w-5 h-[1px] bg-black/10 pointer-events-none"></div>
+                    <div class="absolute h-5 w-[1px] bg-black/10 pointer-events-none"></div>
+                    <div class="w-3.5 h-3.5 rounded-full border border-black/15 pointer-events-none"></div>
+                    <div id="test-imu-bubble" class="w-2 h-2 rounded-full bg-[#0071E3] relative pointer-events-none" style="transform: translate(0px, 0px); transition: transform 0.08s ease-out;"></div>
+                  </div>
+                  <div class="flex-1 flex flex-col justify-center leading-tight font-mono-num">
+                    <div class="flex items-baseline justify-between text-[10px] font-bold">
+                      <span id="txt-test-imug" class="text-[#86868B]">---</span>
+                      <span id="txt-test-imubadge" class="text-[9px] font-black text-[#86868B]"></span>
+                    </div>
+                    <div id="txt-test-imuxy" class="text-[9px] font-semibold text-[#86868B]">NO IMU</div>
+                  </div>
+                </div>
               </div>
 
               <!-- 2x2 Clean Apple Action Tiles -->
@@ -338,7 +353,7 @@
         <div class="space-y-2 pt-2 border-t border-black/5 dark:border-white/10">
           <div class="flex justify-between items-center text-xs font-semibold">
             <span class="text-[#1D1D1F] dark:text-[#F5F5F7]">Interactive Accel (G-Meter)</span>
-            <span id="ctrl-imu-indicator" class="font-mono text-[#86868B] font-bold text-[11px]">IDLE (0.00 G)</span>
+            <span id="ctrl-imu-indicator" class="font-mono text-[#86868B] font-bold text-[11px]">NO IMU</span>
           </div>
 
           <!-- Accel X (前後加速度) Slider -->
@@ -403,6 +418,7 @@
       capPercent: 0,
       isDischarging: false,
       ballDetected: true,
+      imuConnected: false,
       imuStatus: 'IDLE',
       imuAx: 0.0,
       imuAy: 0.0,
@@ -417,6 +433,7 @@
     };
 
     function setAccelX(val) {
+      robot.imuConnected = true;
       robot.imuAx = parseFloat(val);
       robot.imuShockActive = false;
       updateImuPhysics();
@@ -424,6 +441,7 @@
     }
 
     function setAccelY(val) {
+      robot.imuConnected = true;
       robot.imuAy = parseFloat(val);
       robot.imuShockActive = false;
       updateImuPhysics();
@@ -431,6 +449,7 @@
     }
 
     function setAccelPreset(ax, ay) {
+      robot.imuConnected = true;
       robot.imuAx = ax;
       robot.imuAy = ay;
       robot.imuShockActive = false;
@@ -445,6 +464,7 @@
     }
 
     function triggerShock() {
+      robot.imuConnected = true;
       robot.imuAx = -1.2;
       robot.imuAy = 0.6;
       robot.imuG = 2.50;
@@ -727,11 +747,19 @@
       const ctrlAxVal = document.getElementById('ctrl-ax-val');
       const ctrlAyVal = document.getElementById('ctrl-ay-val');
 
-      if (ctrlAxVal) ctrlAxVal.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(2) + ' G';
-      if (ctrlAyVal) ctrlAyVal.textContent = (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(2) + ' G';
-      if (imuAxTxt) imuAxTxt.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(2);
-      if (imuAyTxt) imuAyTxt.textContent = (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(2);
-      if (imuGTxt) imuGTxt.textContent = robot.imuG.toFixed(2) + ' G';
+      if (!robot.imuConnected) {
+        if (ctrlAxVal) ctrlAxVal.textContent = '---';
+        if (ctrlAyVal) ctrlAyVal.textContent = '---';
+        if (imuAxTxt) imuAxTxt.textContent = '---';
+        if (imuAyTxt) imuAyTxt.textContent = '---';
+        if (imuGTxt) imuGTxt.textContent = '---';
+      } else {
+        if (ctrlAxVal) ctrlAxVal.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(2) + ' G';
+        if (ctrlAyVal) ctrlAyVal.textContent = (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(2) + ' G';
+        if (imuAxTxt) imuAxTxt.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(2);
+        if (imuAyTxt) imuAyTxt.textContent = (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(2);
+        if (imuGTxt) imuGTxt.textContent = robot.imuG.toFixed(2) + ' G';
+      }
 
       // 加速度[G]からGボールドットの変位を計算 (1.0G = 12px, 最大±18px)
       const bubbleX = Math.max(-18, Math.min(18, robot.imuAy * 12));
@@ -741,7 +769,26 @@
         imuBubble.style.transform = `translate(${bubbleX}px, ${bubbleY}px)`;
       }
 
-      if (robot.imuStatus === 'IDLE') {
+      if (!robot.imuConnected) {
+        if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all";
+        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#86868B] relative pointer-events-none";
+        if (imuBadge) {
+          imuBadge.textContent = "NO IMU";
+          imuBadge.className = "text-[10px] font-black tracking-wide text-[#86868B] px-1.5 py-0.2 rounded-full bg-neutral-100 border border-black/10";
+        }
+        if (imuSubTxt) {
+          imuSubTxt.textContent = "";
+          imuSubTxt.className = "text-[#86868B]";
+        }
+        if (mdImu) {
+          mdImu.textContent = "IMU --";
+          mdImu.className = "text-[#86868B]";
+        }
+        if (ctrlImu) {
+          ctrlImu.textContent = "NO IMU";
+          ctrlImu.className = "font-mono text-[#86868B] font-bold text-[11px]";
+        }
+      } else if (robot.imuStatus === 'IDLE') {
         if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all";
         if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#0071E3] shadow-md shadow-blue-500/40 relative pointer-events-none";
         if (imuBadge) {
@@ -807,10 +854,48 @@
       }
       document.getElementById('ctrl-wheel-indicator').className = robot.wheelsRunning ? "w-2 h-2 rounded-full bg-[#34C759] animate-pulse" : "w-2 h-2 rounded-full bg-neutral-400";
 
-      // 5. Test Mode UI
-      document.getElementById('txt-test-capheader').textContent = "CAP " + robot.capPercent + "% · " + capLabel.toUpperCase();
-      document.getElementById('txt-test-capheader').className = "text-xs font-black tracking-wide " + (isHigh ? "text-[#FF3B30]" : "text-[#1D1D1F]");
+      // 5. Test Mode UI (Cap Header + Mini 2D Accel G-Meter)
+      const capTag = robot.isDischarging ? 'DIS' : (robot.capCharging ? 'CHG' : (robot.capPercent >= 90 ? 'RDY' : 'SAFE'));
+      document.getElementById('txt-test-capheader').textContent = "CAP " + robot.capPercent + "% " + capTag;
+      document.getElementById('txt-test-capheader').className = "text-[11px] font-black tracking-tight " + (isHigh ? "text-[#FF3B30]" : "text-[#1D1D1F]");
       document.getElementById('txt-test-capsub').textContent = isHigh ? "High voltage" : "Not charged";
+
+      const testImuCard = document.getElementById('card-test-imu');
+      const testImuBubble = document.getElementById('test-imu-bubble');
+      const testImuG = document.getElementById('txt-test-imug');
+      const testImuBadge = document.getElementById('txt-test-imubadge');
+      const testImuXy = document.getElementById('txt-test-imuxy');
+
+      const testBx = Math.max(-10, Math.min(10, (bubbleX * 10) / 18));
+      const testBy = Math.max(-10, Math.min(10, (bubbleY * 10) / 18));
+      if (testImuBubble) testImuBubble.style.transform = `translate(${testBx}px, ${testBy}px)`;
+      if (!robot.imuConnected) {
+        if (testImuG) testImuG.textContent = '---';
+        if (testImuXy) testImuXy.textContent = 'NO IMU';
+        if (testImuCard) testImuCard.className = "apple-glass rounded-2xl px-2 py-1 flex items-center gap-2 h-[38px] w-[118px] shrink-0 transition-all";
+        if (testImuBubble) testImuBubble.className = "w-2 h-2 rounded-full bg-[#86868B] relative pointer-events-none";
+        if (testImuBadge) { testImuBadge.textContent = ""; testImuBadge.className = "text-[9px] font-black text-[#86868B]"; }
+      } else {
+        if (testImuG) testImuG.textContent = robot.imuG.toFixed(2) + 'G';
+        if (testImuXy) testImuXy.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(1) + '/' + (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(1);
+      }
+
+      if (!robot.imuConnected) {
+        // No IMU data
+      } else if (robot.imuStatus === 'SHOCK') {
+        if (testImuCard) testImuCard.className = "apple-glass rounded-2xl px-2 py-1 flex items-center gap-2 h-[38px] w-[118px] shrink-0 transition-all border-red-400/60 bg-red-50/40";
+        if (testImuBubble) testImuBubble.className = "w-2 h-2 rounded-full bg-[#FF3B30] relative pointer-events-none";
+        if (testImuBadge) { testImuBadge.textContent = "SHK"; testImuBadge.className = "text-[9px] font-black text-[#FF3B30]"; }
+      } else if (robot.imuStatus === 'DRIVE') {
+        const isHighG = robot.imuG >= 1.0;
+        if (testImuCard) testImuCard.className = "apple-glass rounded-2xl px-2 py-1 flex items-center gap-2 h-[38px] w-[118px] shrink-0 transition-all border-[#0071E3]/40 bg-blue-50/30";
+        if (testImuBubble) testImuBubble.className = `w-2 h-2 rounded-full ${isHighG ? 'bg-[#FF9500]' : 'bg-[#0071E3]'} relative pointer-events-none`;
+        if (testImuBadge) { testImuBadge.textContent = "DRV"; testImuBadge.className = "text-[9px] font-black text-[#0071E3]"; }
+      } else {
+        if (testImuCard) testImuCard.className = "apple-glass rounded-2xl px-2 py-1 flex items-center gap-2 h-[38px] w-[118px] shrink-0 transition-all";
+        if (testImuBubble) testImuBubble.className = "w-2 h-2 rounded-full bg-[#0071E3] relative pointer-events-none";
+        if (testImuBadge) { testImuBadge.textContent = "IDL"; testImuBadge.className = "text-[9px] font-black text-[#86868B]"; }
+      }
 
       // Dribbler
       const dribblerBtn = document.getElementById('btn-dribbler');

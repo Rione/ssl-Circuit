@@ -113,14 +113,20 @@ void UIRenderer::drawHeader(const RobotState& state) {
     sprite->setTextColor(ok ? UITheme::COLOR_TEXT_MAIN : UITheme::COLOR_DANGER, UITheme::COLOR_BG);
     sprite->drawString(statusText, itemX, sumY, 2);
   }
-  // 5番目: IMU 死活サマリー ＆ ボール検知インジケーター（青い丸 ●）
+  // 5番目: IMU 状態サマリー ＆ ボール検知インジケーター（青い丸 ●）
   {
     int itemX = barX + 4 * colW + colW / 2 - 4;
     sprite->setTextDatum(TC_DATUM);
-    bool imuOk = state.imu.ok && (state.imu.status != IMU_ERROR);
-    String statusText = imuOk ? "IMU OK" : "IMU ERR";
-    sprite->setTextColor(imuOk ? UITheme::COLOR_TEXT_MAIN : UITheme::COLOR_DANGER, UITheme::COLOR_BG);
-    sprite->drawString(statusText, itemX, sumY, 2);
+    if (!state.imu.connected || state.imu.status == IMU_NONE) {
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_BG);
+      sprite->drawString("IMU --", itemX, sumY, 2);
+    } else if (!state.imu.ok || state.imu.status == IMU_ERROR) {
+      sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_BG);
+      sprite->drawString("IMU ERR", itemX, sumY, 2);
+    } else {
+      sprite->setTextColor(UITheme::COLOR_TEXT_MAIN, UITheme::COLOR_BG);
+      sprite->drawString("IMU OK", itemX, sumY, 2);
+    }
 
     // ボール検知インジケーター (青い丸 ●)
     // Test画面でもボールを保持しているか一目で確認可能
@@ -270,14 +276,18 @@ void UIRenderer::drawSensorView(const RobotState& state) {
     // 1.0G 目安リング (半径 12)
     sprite->drawCircle(cx, cy, 12, UITheme::COLOR_BORDER);
 
-    // 連動して動く Gボールドット (半径 5)
-    int bx = constrain(cx + state.imu.dotOffsetX, cx - 18, cx + 18);
-    int by = constrain(cy + state.imu.dotOffsetY, cy - 18, cy + 18);
-    uint16_t bCol = (state.imu.status == IMU_ERROR)  ? UITheme::COLOR_DANGER :
-                    (state.imu.status == IMU_SHOCK)  ? UITheme::COLOR_DANGER :
-                    (state.imu.accelG >= 1.0f)       ? UITheme::COLOR_WARNING : UITheme::COLOR_ACCENT;
-    sprite->fillCircle(bx, by, 5, bCol);
-    sprite->fillCircle(bx - 1, by - 1, 1, UITheme::COLOR_TEXT_WHITE); // Apple風ハイライト
+    // 連動して動く Gボールドット (未接続時はグレー小ドット)
+    if (!state.imu.connected || state.imu.status == IMU_NONE) {
+      sprite->fillCircle(cx, cy, 3, UITheme::COLOR_BORDER);
+    } else {
+      int bx = constrain(cx + state.imu.dotOffsetX, cx - 18, cx + 18);
+      int by = constrain(cy + state.imu.dotOffsetY, cy - 18, cy + 18);
+      uint16_t bCol = (!state.imu.ok || state.imu.status == IMU_ERROR) ? UITheme::COLOR_DANGER :
+                      (state.imu.status == IMU_SHOCK)                  ? UITheme::COLOR_DANGER :
+                      (state.imu.accelG >= 1.0f)                       ? UITheme::COLOR_WARNING : UITheme::COLOR_ACCENT;
+      sprite->fillCircle(bx, by, 5, bCol);
+      sprite->fillCircle(bx - 1, by - 1, 1, UITheme::COLOR_TEXT_WHITE); // Apple風ハイライト
+    }
 
     // --- 右側: 詳細加速度データ ---
     int dataX = x + 74;
@@ -288,32 +298,46 @@ void UIRenderer::drawSensorView(const RobotState& state) {
     sprite->drawString("ACCEL / IMU", dataX, y + 8, 2);
 
     sprite->setTextDatum(TR_DATUM);
-    if (!state.imu.ok || state.imu.status == IMU_ERROR) {
+    if (!state.imu.connected || state.imu.status == IMU_NONE) {
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+      sprite->drawString("NO IMU", x + w - 10, y + 8, 2);
+
+      sprite->setTextDatum(TL_DATUM);
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+      sprite->drawString("---", dataX, y + 28, 2);
+    } else if (!state.imu.ok || state.imu.status == IMU_ERROR) {
       sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_CARD_BG);
       sprite->drawString("ERR", x + w - 10, y + 8, 2);
-    } else if (state.imu.status == IMU_SHOCK) {
-      sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_CARD_BG);
-      sprite->drawString("SHOCK", x + w - 10, y + 8, 2);
-    } else if (state.imu.status == IMU_ACTIVE) {
-      sprite->setTextColor(UITheme::COLOR_ACCENT, UITheme::COLOR_CARD_BG);
-      sprite->drawString("DRIVE", x + w - 10, y + 8, 2);
-    } else {
+
+      sprite->setTextDatum(TL_DATUM);
+      sprite->drawString("Sensor error", dataX, y + 28, 2);
       sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
-      sprite->drawString("IDLE", x + w - 10, y + 8, 2);
+      sprite->drawString("Total: --- G", dataX, y + 48, 2);
+    } else {
+      if (state.imu.status == IMU_SHOCK) {
+        sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_CARD_BG);
+        sprite->drawString("SHOCK", x + w - 10, y + 8, 2);
+      } else if (state.imu.status == IMU_ACTIVE) {
+        sprite->setTextColor(UITheme::COLOR_ACCENT, UITheme::COLOR_CARD_BG);
+        sprite->drawString("DRIVE", x + w - 10, y + 8, 2);
+      } else {
+        sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+        sprite->drawString("IDLE", x + w - 10, y + 8, 2);
+      }
+
+      // 中段: 前後 X / 左右 Y 加速度 [G] (Font 2)
+      sprite->setTextDatum(TL_DATUM);
+      sprite->setTextColor(UITheme::COLOR_TEXT_MAIN, UITheme::COLOR_CARD_BG);
+      char accBuf[32];
+      snprintf(accBuf, sizeof(accBuf), "X:%+.2f Y:%+.2f", state.imu.accelX, state.imu.accelY);
+      sprite->drawString(accBuf, dataX, y + 28, 2);
+
+      // 下段: 合成加速度 G値 (Font 2)
+      char gBuf[24];
+      snprintf(gBuf, sizeof(gBuf), "Total: %.2f G", state.imu.accelG);
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+      sprite->drawString(gBuf, dataX, y + 48, 2);
     }
-
-    // 中段: 前後 X / 左右 Y 加速度 [G] (Font 2)
-    sprite->setTextDatum(TL_DATUM);
-    sprite->setTextColor(UITheme::COLOR_TEXT_MAIN, UITheme::COLOR_CARD_BG);
-    char accBuf[32];
-    snprintf(accBuf, sizeof(accBuf), "X:%+.2f Y:%+.2f", state.imu.accelX, state.imu.accelY);
-    sprite->drawString(accBuf, dataX, y + 28, 2);
-
-    // 下段: 合成加速度 G値 (Font 2)
-    char gBuf[24];
-    snprintf(gBuf, sizeof(gBuf), "Total: %.2f G", state.imu.accelG);
-    sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
-    sprite->drawString(gBuf, dataX, y + 48, 2);
   }
 
   // 3. 下段: 車輪回転速度 (コンパクト 1行4輪レイアウト: H: 56px)
@@ -349,38 +373,113 @@ void UIRenderer::drawSensorView(const RobotState& state) {
 
 void UIRenderer::drawTestView(const RobotState& state) {
   int x = 12;
-  int w = UITheme::MAIN_W - 24;
+  int w = UITheme::MAIN_W - 24; // 220px
 
-  // 1. キャパシタ状態見出し (Font 2 でスッキリ横幅内に収める)
+  // 1. 上段: キャパシタ状態 (左) ＋ ミニ 2D 加速度Gメーター (右)
   {
-    int y = 62;
+    int y = 60;
+    int h = 38;
     CapStatusMode capMode = state.getCapStatus();
     sprite->setTextDatum(TL_DATUM);
 
+    // --- 左側: キャパシタ状態 (X: 12〜106) ---
     if (capMode == CAP_CHARGING) {
       sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_BG);
-      sprite->drawString("CAP " + String(state.capPercent) + "% - CHARGING", x, y, 2);
-      sprite->drawString("High voltage warning", x, y + 18, 2);
+      sprite->drawString("CAP " + String(state.capPercent) + "% CHG", x, y + 2, 2);
+      sprite->drawString("High voltage", x, y + 20, 2);
     } else if (capMode == CAP_READY) {
       sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_BG);
-      sprite->drawString("CAP " + String(state.capPercent) + "% - READY", x, y, 2);
-      sprite->drawString("High voltage warning", x, y + 18, 2);
+      sprite->drawString("CAP " + String(state.capPercent) + "% RDY", x, y + 2, 2);
+      sprite->drawString("High voltage", x, y + 20, 2);
     } else if (capMode == CAP_DISCHARGING) {
       sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_BG);
-      sprite->drawString("CAP " + String(state.capPercent) + "% - DISCHG", x, y, 2);
-      sprite->drawString("High voltage warning", x, y + 18, 2);
+      sprite->drawString("CAP " + String(state.capPercent) + "% DIS", x, y + 2, 2);
+      sprite->drawString("High voltage", x, y + 20, 2);
     } else {
       sprite->setTextColor(UITheme::COLOR_TEXT_MAIN, UITheme::COLOR_BG);
-      sprite->drawString("CAP " + String(state.capPercent) + "% - SAFE", x, y, 2);
+      sprite->drawString("CAP " + String(state.capPercent) + "% SAFE", x, y + 2, 2);
       sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_BG);
-      sprite->drawString("Not charged", x, y + 18, 2);
+      sprite->drawString("Not charged", x, y + 20, 2);
+    }
+
+    // --- 右側: ミニ 2D 加速度 Gメーターカード (X: 112〜232, W: 120, H: 38) ---
+    int imuX = 112;
+    int imuW = 120;
+    uint16_t imuBorder = (state.imu.status == IMU_ERROR)  ? UITheme::COLOR_DANGER :
+                         (state.imu.status == IMU_SHOCK)  ? UITheme::COLOR_DANGER :
+                         (state.imu.status == IMU_ACTIVE) ? UITheme::COLOR_ACCENT : UITheme::COLOR_BORDER;
+    drawCard(imuX, y, imuW, h, UITheme::COLOR_CARD_BG, imuBorder);
+
+    // ミニ円形 Gメーター (中心: 130, 79, 外半径 14)
+    int cx = imuX + 18;
+    int cy = y + h / 2;
+    sprite->drawCircle(cx, cy, 14, UITheme::COLOR_BORDER);
+    sprite->drawFastHLine(cx - 11, cy, 23, UITheme::COLOR_BG);
+    sprite->drawFastVLine(cx, cy - 11, 23, UITheme::COLOR_BG);
+    sprite->drawCircle(cx, cy, 7, UITheme::COLOR_BORDER);
+
+    if (!state.imu.connected || state.imu.status == IMU_NONE) {
+      sprite->fillCircle(cx, cy, 2, UITheme::COLOR_BORDER);
+
+      int tx = imuX + 36;
+      sprite->setTextDatum(TL_DATUM);
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+      sprite->drawString("---", tx, y + 2, 2);
+
+      sprite->setTextDatum(TL_DATUM);
+      sprite->drawString("NO IMU", tx, y + 20, 2);
+    } else if (!state.imu.ok || state.imu.status == IMU_ERROR) {
+      sprite->fillCircle(cx, cy, 3, UITheme::COLOR_DANGER);
+
+      int tx = imuX + 36;
+      sprite->setTextDatum(TL_DATUM);
+      sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_CARD_BG);
+      sprite->drawString("---", tx, y + 2, 2);
+
+      sprite->setTextDatum(TR_DATUM);
+      sprite->drawString("ERR", imuX + imuW - 6, y + 2, 2);
+
+      sprite->setTextDatum(TL_DATUM);
+      sprite->drawString("IMU ERR", tx, y + 20, 2);
+    } else {
+      int bx = constrain(cx + (state.imu.dotOffsetX * 10) / 18, cx - 10, cx + 10);
+      int by = constrain(cy + (state.imu.dotOffsetY * 10) / 18, cy - 10, cy + 10);
+      uint16_t bCol = (state.imu.status == IMU_SHOCK) ? UITheme::COLOR_DANGER :
+                      (state.imu.accelG >= 1.0f)      ? UITheme::COLOR_WARNING : UITheme::COLOR_ACCENT;
+      sprite->fillCircle(bx, by, 3, bCol);
+
+      // 数値: 上段に Total G + 状態, 下段に X/Y 加速度
+      int tx = imuX + 36;
+      sprite->setTextDatum(TL_DATUM);
+      char gStr[16];
+      snprintf(gStr, sizeof(gStr), "%.2fG", state.imu.accelG);
+      sprite->setTextColor(UITheme::COLOR_TEXT_MAIN, UITheme::COLOR_CARD_BG);
+      sprite->drawString(gStr, tx, y + 2, 2);
+
+      sprite->setTextDatum(TR_DATUM);
+      if (state.imu.status == IMU_SHOCK) {
+        sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_CARD_BG);
+        sprite->drawString("SHK", imuX + imuW - 6, y + 2, 2);
+      } else if (state.imu.status == IMU_ACTIVE) {
+        sprite->setTextColor(UITheme::COLOR_ACCENT, UITheme::COLOR_CARD_BG);
+        sprite->drawString("DRV", imuX + imuW - 6, y + 2, 2);
+      } else {
+        sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+        sprite->drawString("IDL", imuX + imuW - 6, y + 2, 2);
+      }
+
+      sprite->setTextDatum(TL_DATUM);
+      char xyStr[24];
+      snprintf(xyStr, sizeof(xyStr), "%+.1f/%+.1f", state.imu.accelX, state.imu.accelY);
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+      sprite->drawString(xyStr, tx, y + 20, 2);
     }
   }
 
   // 2. 2x2 テストボタン
-  int gridY = 100;
+  int gridY = 102;
   int btnW = (w - 8) / 2;
-  int btnH = 64;
+  int btnH = 62;
   int col0X = x;
   int col1X = x + btnW + 8;
   int row0Y = gridY;
