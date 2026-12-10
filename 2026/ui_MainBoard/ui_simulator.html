@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UI MainBoard - Apple Design Edition (Live Interactive IMU)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+    
+    :root {
+      --apple-bg: #F5F5F7;
+      --apple-card: rgba(255, 255, 255, 0.86);
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --apple-text: #1D1D1F;
+      --apple-muted: #86868B;
+      --apple-blue: #0071E3;
+      --apple-red: #FF3B30;
+      --apple-green: #34C759;
+      --apple-orange: #FF9500;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .font-mono-num {
+      font-family: "JetBrains Mono", -apple-system, monospace;
+      font-feature-settings: "tnum";
+    }
+
+    .apple-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-btn:hover {
+      transform: scale(1.02);
+    }
+    .apple-btn:active {
+      transform: scale(0.96);
+      opacity: 0.92;
+    }
+
+    .apple-glass {
+      background: var(--apple-card);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--apple-border);
+      box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.04), 0 1px 4px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    .apple-glass-dark {
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.25);
+    }
+
+    .device-shell {
+      box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.1),
+        0 24px 50px -12px rgba(0, 0, 0, 0.25),
+        0 8px 16px -4px rgba(0, 0, 0, 0.1);
+      transition: transform 0.15s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    /* Interactive Level Ring Styling */
+    .level-ring-container {
+      touch-action: none;
+      cursor: grab;
+    }
+    .level-ring-container:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-[#ECECEE] dark:bg-[#121214] text-[#1D1D1F] dark:text-[#F5F5F7] min-h-screen p-4 flex flex-col items-center justify-center">
+
+  <div class="w-full max-w-4xl space-y-4">
+    
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between px-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-2.5 h-2.5 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/50 animate-pulse"></div>
+        <h1 class="text-sm font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+          MainBoard Display <span class="text-[#86868B] font-normal">· Apple Design Edition with Interactive IMU</span>
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[#86868B]">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white/70 dark:bg-neutral-800/70 border border-black/5 dark:border-white/5 font-medium text-[11px]">
+          320x240 LCD · 50fps Dirty Rect
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="flex flex-col lg:flex-row gap-6 items-center justify-center" style="perspective: 1200px;">
+
+      <!-- Physical Display Mockup (320x240) with 3D Attitude Tilt -->
+      <div id="device-container" class="device-shell rounded-[36px] bg-[#2C2C2E] p-4 relative">
+        <div class="absolute inset-0 rounded-[36px] border border-white/20 pointer-events-none"></div>
+
+        <!-- 320x240 Screen Viewport -->
+        <div id="screen" class="w-[320px] h-[240px] bg-[#F5F5F7] relative rounded-[24px] overflow-hidden flex text-neutral-900 select-none border border-black/5">
+          
+          <!-- Ambient Gradient Tint -->
+          <div class="absolute inset-0 bg-gradient-to-b from-white/90 via-[#F5F5F7]/80 to-[#ECECEE]/90 pointer-events-none"></div>
+
+          <!-- Left Main Area (244px) -->
+          <div class="w-[244px] h-[240px] p-2.5 flex flex-col justify-between relative z-10">
+            
+            <!-- Common Header (X:0..244, Y:0..56) -->
+            <div class="w-full">
+              <!-- LiPo & Voltage -->
+              <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-xs font-bold text-[#86868B] tracking-wide">LiPo</span>
+                  <span id="txt-lipo-pct" class="text-2xl font-black font-mono-num tracking-tight text-[#1D1D1F]">78%</span>
+                </div>
+                <span id="txt-lipo-volt" class="text-xs font-bold font-mono-num text-[#86868B]">16.18 V</span>
+              </div>
+
+              <!-- Battery Capsule Bar -->
+              <div class="w-full h-1 bg-black/[0.06] rounded-full mt-1.5 overflow-hidden">
+                <div id="bar-lipo" class="h-full bg-[#1D1D1F] rounded-full transition-all duration-300" style="width: 78%;"></div>
+              </div>
+
+              <!-- 5-Component Communication Summary + Header Ball Indicator -->
+              <div class="flex justify-between items-center text-[10px] font-bold font-mono-num mt-1.5 px-0.5">
+                <span id="md-1" class="text-[#1D1D1F]">1 OK</span>
+                <span id="md-2" class="text-[#1D1D1F]">2 OK</span>
+                <span id="md-3" class="text-[#1D1D1F]">3 OK</span>
+                <span id="md-4" class="text-[#1D1D1F]">4 OK</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="md-imu" class="text-[#1D1D1F]">IMU OK</span>
+                  <!-- Small Blue Ball Indicator Dot (Visible in both Sensor & Test modes) -->
+                  <div id="hdr-ball-dot" class="w-2 h-2 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/50 transition-all duration-200"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Content: Sensor -->
+            <div id="view-sensor" class="flex-1 flex flex-col justify-between pt-1">
+              
+              <!-- 1. Top Compact Row: Capacitor & Ball Sensor (H: 34px) -->
+              <div class="grid grid-cols-2 gap-2 h-[34px]">
+                <!-- Capacitor Mini Card -->
+                <div id="card-cap" class="apple-glass rounded-2xl px-2.5 py-1 flex items-center justify-between">
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-[9px] font-bold text-[#86868B]">CAP</span>
+                    <span id="txt-sensor-cappct" class="text-xs font-black font-mono-num text-[#1D1D1F]">0%</span>
+                  </div>
+                  <span id="txt-sensor-capmode" class="text-[10px] font-black text-[#1D1D1F]">SAFE</span>
+                </div>
+
+                <!-- Ball Sensor Mini Card -->
+                <div id="card-ball" class="apple-glass rounded-2xl px-2.5 py-1 flex items-center justify-between transition-all">
+                  <span class="text-[10px] font-black tracking-wide text-[#1D1D1F]">BALL</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="txt-ball-state" class="text-[10px] font-bold text-[#0071E3]">YES</span>
+                    <div id="ball-indicator" class="w-2 h-2 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/40"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Main Star: Large Interactive IMU & Attitude Widget (H: 72px) -->
+              <div id="card-imu-large" class="apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all">
+                
+                <!-- Large Graphical Level (Artificial Horizon + Draggable Bubble) -->
+                <div id="level-touch-pad" class="level-ring-container relative w-12 h-12 rounded-full border border-black/15 flex items-center justify-center bg-black/[0.02] shrink-0 overflow-hidden shadow-inner" title="Click & Drag to Tilt!">
+                  <!-- Rotating Horizon Line (Fore-tilt & Roll Indicator) -->
+                  <div id="imu-horizon-line" class="absolute w-14 h-[1.5px] bg-[#0071E3]/30 transition-transform duration-75 pointer-events-none" style="transform: rotate(0deg) translateY(0px);"></div>
+                  
+                  <!-- Static Crosshairs -->
+                  <div class="absolute w-10 h-[1px] bg-black/10 pointer-events-none"></div>
+                  <div class="absolute h-10 w-[1px] bg-black/10 pointer-events-none"></div>
+                  
+                  <!-- Target Center Ring -->
+                  <div class="w-5 h-5 rounded-full border border-black/20 absolute pointer-events-none"></div>
+                  
+                  <!-- Floating Fluid Bubble (Real-time 2D offset) -->
+                  <div id="imu-bubble" class="w-3.5 h-3.5 rounded-full bg-[#0071E3] shadow-md shadow-blue-500/40 relative pointer-events-none" style="transform: translate(0px, 0px); transition: transform 0.08s ease-out;">
+                    <div class="w-1 h-1 rounded-full bg-white/90 absolute top-0.5 left-0.5"></div>
+                  </div>
+                </div>
+
+                <!-- Attitude & Motion Data -->
+                <div class="flex-1 flex flex-col justify-between h-full py-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[9px] font-bold tracking-wider text-[#86868B] uppercase">ATTITUDE / IMU</span>
+                    <span id="txt-imu-badge" class="text-[10px] font-black tracking-wide text-[#0071E3] px-1.5 py-0.2 rounded-full bg-blue-50 border border-blue-200/50">LEVEL</span>
+                  </div>
+                  <div class="flex items-baseline justify-between font-mono-num text-xs font-bold text-[#1D1D1F]">
+                    <span>P: <span id="txt-imu-pitch">+0.0°</span></span>
+                    <span>R: <span id="txt-imu-roll">+0.0°</span></span>
+                  </div>
+                  <div class="flex items-center justify-between text-[9px] font-semibold text-[#86868B]">
+                    <span>Acc: <span id="txt-imu-g" class="font-mono-num text-[#1D1D1F]">1.00 G</span></span>
+                    <span id="txt-imu-status-sub" class="text-[#0071E3]">Balanced</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Bottom Row: Wheel Speed (H: 52px) -->
+              <div class="apple-glass rounded-2xl px-2.5 py-1.5 h-[52px] flex flex-col justify-between">
+                <div class="flex justify-between text-[8px] font-bold tracking-wider text-[#86868B]">
+                  <span>WHEEL SPEED</span>
+                  <span>rad/s</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1 text-center font-mono-num text-xs font-bold">
+                  <div class="bg-black/[0.03] rounded-lg py-0.5 flex items-center justify-center gap-1">
+                    <span class="text-[8px] text-[#86868B]">1:</span>
+                    <span id="w-1" class="text-[#1D1D1F]">0.0</span>
+                  </div>
+                  <div class="bg-black/[0.03] rounded-lg py-0.5 flex items-center justify-center gap-1">
+                    <span class="text-[8px] text-[#86868B]">2:</span>
+                    <span id="w-2" class="text-[#1D1D1F]">0.0</span>
+                  </div>
+                  <div class="bg-black/[0.03] rounded-lg py-0.5 flex items-center justify-center gap-1">
+                    <span class="text-[8px] text-[#86868B]">3:</span>
+                    <span id="w-3" class="text-[#1D1D1F]">0.0</span>
+                  </div>
+                  <div class="bg-black/[0.03] rounded-lg py-0.5 flex items-center justify-center gap-1">
+                    <span class="text-[8px] text-[#86868B]">4:</span>
+                    <span id="w-4" class="text-[#1D1D1F]">0.0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Content: Test -->
+            <div id="view-test" class="flex-1 flex flex-col justify-between pt-1 hidden">
+              <!-- Capacitor Status Header -->
+              <div class="px-1 flex items-baseline justify-between">
+                <div>
+                  <div id="txt-test-capheader" class="text-xs font-black tracking-wide text-[#1D1D1F]">CAP 0% · SAFE</div>
+                  <div id="txt-test-capsub" class="text-[9px] font-bold text-[#86868B]">Not charged</div>
+                </div>
+                <span class="text-[10px] font-semibold text-[#86868B]">Standby</span>
+              </div>
+
+              <!-- 2x2 Clean Apple Action Tiles -->
+              <div class="grid grid-cols-2 gap-2 my-auto">
+                <!-- Dribbler -->
+                <button id="btn-dribbler" onclick="toggleDribbler()" class="apple-btn apple-glass rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center">
+                  <span class="text-xs font-bold text-[#1D1D1F]">Dribbler</span>
+                  <span id="txt-dribbler-sub" class="text-[9px] font-medium text-[#86868B]">STOPPED</span>
+                </button>
+
+                <!-- Kick -->
+                <button id="btn-kick" onclick="triggerKick()" class="apple-btn apple-glass rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center">
+                  <span class="text-xs font-bold text-[#1D1D1F]">Kick</span>
+                  <span id="txt-kick-sub" class="text-[9px] font-medium text-[#86868B]">Power 50%</span>
+                </button>
+
+                <!-- Chip Kick -->
+                <button id="btn-chip" onclick="triggerChip()" class="apple-btn apple-glass rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center">
+                  <span class="text-xs font-bold text-[#1D1D1F]">Chip Kick</span>
+                  <span id="txt-chip-sub" class="text-[9px] font-medium text-[#86868B]">Power 20%</span>
+                </button>
+
+                <!-- Motor Test -->
+                <button id="btn-motor" onclick="triggerMotorTest()" class="apple-btn apple-glass rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center">
+                  <span class="text-xs font-bold text-[#1D1D1F]">Motor</span>
+                  <span id="txt-motor-sub" class="text-[9px] font-medium text-[#86868B]">3s Auto Stop</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar: 3 Big Comfortable Touch Targets (76px width) -->
+          <div class="w-[76px] h-[240px] border-l border-black/5 p-1 flex flex-col justify-between relative z-10 bg-white/70 backdrop-blur-md">
+            
+            <!-- Button 1: Unified Big Mode Toggle Button (66px height!) -->
+            <button id="btn-mode-toggle" onclick="toggleMode()" class="apple-btn w-full h-[66px] rounded-2xl apple-glass-dark text-white flex flex-col items-center justify-center p-1 transition-all">
+              <span class="text-[9px] font-medium text-neutral-400 uppercase tracking-widest">MODE</span>
+              <span id="txt-mode-name" class="text-sm font-black tracking-tight mt-0.5">Sensor</span>
+              <span id="txt-mode-hint" class="text-[8px] font-bold text-[#0071E3] mt-0.5">➔ Test</span>
+            </button>
+
+            <!-- Button 2: Charge / Discharge Toggle Button (66px height!) -->
+            <button id="btn-charge-toggle" onclick="toggleCharge()" class="apple-btn w-full h-[66px] rounded-2xl apple-glass flex flex-col items-center justify-center p-1 transition-all">
+              <span id="txt-charge-main" class="text-xs font-black text-[#1D1D1F]">Charge</span>
+              <span id="txt-charge-sub" class="text-[9px] font-bold text-[#86868B] mt-0.5">Start</span>
+            </button>
+
+            <!-- Button 3: E-STOP Giant Safety Button (76px height!) -->
+            <button onclick="triggerEStop()" class="apple-btn w-full h-[76px] rounded-2xl bg-[#FF3B30] hover:bg-[#FF453A] text-white flex flex-col items-center justify-center p-1 shadow-lg shadow-red-500/20">
+              <span class="text-sm font-black tracking-wider">E-STOP</span>
+              <span class="text-[9px] font-bold opacity-90 mt-0.5">ALL CUT</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live Interactive Control Desk -->
+      <div class="w-full max-w-sm bg-white dark:bg-[#1C1C1E] rounded-3xl border border-black/5 dark:border-white/10 p-5 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">Live Simulation Desk</h2>
+            <p class="text-[11px] text-[#86868B]">Real-time Hardware & Attitude Control</p>
+          </div>
+          <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-[#0071E3]/10 text-[#0071E3]">50 FPS</span>
+        </div>
+
+        <!-- Battery Slider -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-[#86868B]">Battery Voltage:</span>
+            <span id="ctrl-lipo-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">16.18 V (78%)</span>
+          </div>
+          <input type="range" min="13.5" max="16.8" step="0.05" value="16.18" oninput="setBattery(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
+        </div>
+
+        <!-- Capacitor Slider -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs font-medium">
+            <span class="text-[#86868B]">Capacitor Charge %:</span>
+            <span id="ctrl-cap-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">0% (Safe)</span>
+          </div>
+          <input type="range" min="0" max="100" step="1" value="0" id="ctrl-cap-slider" oninput="setCapacitor(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
+        </div>
+
+        <!-- Toggles -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-black/5 dark:border-white/10">
+          <button onclick="toggleBallDetect()" class="apple-btn py-2 px-3 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] border border-black/5 dark:border-white/5 flex items-center justify-between">
+            <span>Ball Detect</span>
+            <span id="ctrl-ball-indicator" class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+          </button>
+
+          <button onclick="toggleWheelSpeed()" class="apple-btn py-2 px-3 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E] text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] border border-black/5 dark:border-white/5 flex items-center justify-between">
+            <span>Spin Wheels</span>
+            <span id="ctrl-wheel-indicator" class="w-2 h-2 rounded-full bg-neutral-400"></span>
+          </button>
+        </div>
+
+        <!-- Interactive Attitude & Fore-tilt (前傾/左右傾き) Control -->
+        <div class="space-y-2 pt-2 border-t border-black/5 dark:border-white/10">
+          <div class="flex justify-between items-center text-xs font-semibold">
+            <span class="text-[#1D1D1F] dark:text-[#F5F5F7]">Interactive Attitude (前傾・傾き)</span>
+            <span id="ctrl-imu-indicator" class="font-mono text-[#0071E3] font-bold text-[11px]">LEVEL (0°)</span>
+          </div>
+
+          <!-- Pitch (前傾・後傾) Slider -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-[#86868B]">Pitch (前傾 ＋ / 後傾 −):</span>
+              <span id="ctrl-pitch-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">+0.0°</span>
+            </div>
+            <input type="range" min="-25" max="25" step="0.5" value="0" id="ctrl-pitch-slider" oninput="setImuPitch(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
+          </div>
+
+          <!-- Roll (左右傾き) Slider -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-[#86868B]">Roll (左傾 − / 右傾 ＋):</span>
+              <span id="ctrl-roll-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">+0.0°</span>
+            </div>
+            <input type="range" min="-25" max="25" step="0.5" value="0" id="ctrl-roll-slider" oninput="setImuRoll(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
+          </div>
+
+          <!-- Quick Attitude Presets -->
+          <div class="grid grid-cols-3 gap-1.5 pt-1">
+            <button onclick="setPreset(15, 0)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              前傾 +15°
+            </button>
+            <button onclick="setPreset(-15, 0)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              後傾 -15°
+            </button>
+            <button onclick="setPreset(0, 15)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              右傾 +15°
+            </button>
+            <button onclick="setPreset(0, -15)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              左傾 -15°
+            </button>
+            <button onclick="resetImuLevel()" class="apple-btn py-1 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[10px] font-semibold text-[#0071E3] text-center">
+              水平 (0°)
+            </button>
+            <button onclick="triggerShock()" class="apple-btn py-1 px-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[10px] font-semibold text-[#FF3B30] text-center">
+              衝撃 (3G)
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 text-[11px] text-[#86868B] space-y-1">
+          <div class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">💡 Tips:</div>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li><strong>水準器サークルを直接ドラッグ</strong>しても傾きを操作できます！</li>
+            <li>傾きに合わせて<strong>本体デバイス自体も3Dチルト</strong>します。</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const robot = {
+      tab: 'sensor',
+      lipoVoltage: 16.18,
+      lipoPercent: 78,
+      capCharging: false,
+      capPercent: 0,
+      isDischarging: false,
+      ballDetected: true,
+      imuStatus: 'LEVEL',
+      imuPitch: 0.0,
+      imuRoll: 0.0,
+      imuG: 1.00,
+      wheelsRunning: false,
+      wheelSpeed: [0.0, 0.0, 0.0, 0.0],
+      dribblerOn: false,
+      isMotorTesting: false,
+      motorSec: 0,
+      motorTimer: null
+    };
+
+    function setImuPitch(val) {
+      robot.imuPitch = parseFloat(val);
+      updateImuPhysics();
+      render();
+    }
+
+    function setImuRoll(val) {
+      robot.imuRoll = parseFloat(val);
+      updateImuPhysics();
+      render();
+    }
+
+    function setPreset(pitch, roll) {
+      robot.imuPitch = pitch;
+      robot.imuRoll = roll;
+      robot.imuG = 1.00;
+      document.getElementById('ctrl-pitch-slider').value = pitch;
+      document.getElementById('ctrl-roll-slider').value = roll;
+      updateImuPhysics();
+      render();
+    }
+
+    function resetImuLevel() {
+      setPreset(0, 0);
+    }
+
+    function triggerShock() {
+      robot.imuG = 2.95;
+      robot.imuStatus = 'SHOCK';
+      render();
+      setTimeout(() => {
+        robot.imuG = 1.00;
+        updateImuPhysics();
+        render();
+      }, 750);
+    }
+
+    function updateImuPhysics() {
+      if (robot.imuG >= 2.5) {
+        robot.imuStatus = 'SHOCK';
+      } else if (Math.abs(robot.imuPitch) >= 5.0 || Math.abs(robot.imuRoll) >= 5.0) {
+        robot.imuStatus = 'TILT';
+      } else {
+        robot.imuStatus = 'LEVEL';
+      }
+    }
+
+    function toggleMode() {
+      robot.tab = (robot.tab === 'sensor') ? 'test' : 'sensor';
+      const viewSensor = document.getElementById('view-sensor');
+      const viewTest = document.getElementById('view-test');
+      const modeName = document.getElementById('txt-mode-name');
+      const modeHint = document.getElementById('txt-mode-hint');
+
+      if (robot.tab === 'sensor') {
+        viewSensor.classList.remove('hidden');
+        viewTest.classList.add('hidden');
+        modeName.textContent = 'Sensor';
+        modeHint.textContent = '➔ Test';
+      } else {
+        viewSensor.classList.add('hidden');
+        viewTest.classList.remove('hidden');
+        modeName.textContent = 'Test';
+        modeHint.textContent = '➔ Sensor';
+      }
+      render();
+    }
+
+    function toggleCharge() {
+      if (robot.capCharging || robot.capPercent > 0) {
+        robot.isDischarging = true;
+        robot.capCharging = false;
+        render();
+        setTimeout(() => {
+          robot.capPercent = 0;
+          robot.isDischarging = false;
+          const slider = document.getElementById('ctrl-cap-slider');
+          if (slider) slider.value = 0;
+          render();
+        }, 700);
+      } else {
+        robot.capCharging = true;
+        robot.capPercent = 25;
+        const slider = document.getElementById('ctrl-cap-slider');
+        if (slider) slider.value = 25;
+        render();
+      }
+    }
+
+    function toggleDribbler() {
+      robot.dribblerOn = !robot.dribblerOn;
+      render();
+    }
+
+    function triggerKick() {
+      const btn = document.getElementById('btn-kick');
+      const sub = document.getElementById('txt-kick-sub');
+      btn.classList.add('apple-glass-dark', 'text-white');
+      btn.classList.remove('apple-glass');
+      sub.textContent = 'FIRING!';
+      sub.classList.add('text-white');
+
+      setTimeout(() => {
+        btn.classList.remove('apple-glass-dark', 'text-white');
+        btn.classList.add('apple-glass');
+        sub.textContent = 'Power 50%';
+        sub.classList.remove('text-white');
+      }, 250);
+    }
+
+    function triggerChip() {
+      const btn = document.getElementById('btn-chip');
+      const sub = document.getElementById('txt-chip-sub');
+      btn.classList.add('apple-glass-dark', 'text-white');
+      btn.classList.remove('apple-glass');
+      sub.textContent = 'FIRING!';
+      sub.classList.add('text-white');
+
+      setTimeout(() => {
+        btn.classList.remove('apple-glass-dark', 'text-white');
+        btn.classList.add('apple-glass');
+        sub.textContent = 'Power 20%';
+        sub.classList.remove('text-white');
+      }, 250);
+    }
+
+    function triggerMotorTest() {
+      if (robot.isMotorTesting) return;
+      robot.isMotorTesting = true;
+      robot.motorSec = 3;
+      render();
+
+      robot.motorTimer = setInterval(() => {
+        robot.motorSec--;
+        if (robot.motorSec <= 0) {
+          clearInterval(robot.motorTimer);
+          robot.isMotorTesting = false;
+        }
+        render();
+      }, 1000);
+    }
+
+    function triggerEStop() {
+      robot.dribblerOn = false;
+      robot.isMotorTesting = false;
+      clearInterval(robot.motorTimer);
+
+      if (robot.capCharging || robot.capPercent > 0) {
+        robot.isDischarging = true;
+        robot.capCharging = false;
+        render();
+        setTimeout(() => {
+          robot.capPercent = 0;
+          robot.isDischarging = false;
+          const slider = document.getElementById('ctrl-cap-slider');
+          if (slider) slider.value = 0;
+          render();
+        }, 700);
+      } else {
+        render();
+      }
+    }
+
+    function toggleBallDetect() {
+      robot.ballDetected = !robot.ballDetected;
+      render();
+    }
+
+    let wheelInterval = null;
+    function toggleWheelSpeed() {
+      robot.wheelsRunning = !robot.wheelsRunning;
+      if (robot.wheelsRunning) {
+        wheelInterval = setInterval(() => {
+          robot.wheelSpeed = [
+            (25.0 + Math.random() * 4).toFixed(1),
+            (25.0 + Math.random() * 4).toFixed(1),
+            (25.0 + Math.random() * 4).toFixed(1),
+            (25.0 + Math.random() * 4).toFixed(1)
+          ];
+          render();
+        }, 80);
+      } else {
+        clearInterval(wheelInterval);
+        robot.wheelSpeed = [0.0, 0.0, 0.0, 0.0];
+        render();
+      }
+    }
+
+    function setBattery(val) {
+      robot.lipoVoltage = parseFloat(val);
+      robot.lipoPercent = Math.max(0, Math.min(100, Math.round((robot.lipoVoltage - 14.0) / 2.8 * 100)));
+      document.getElementById('ctrl-lipo-val').textContent = robot.lipoVoltage.toFixed(2) + " V (" + robot.lipoPercent + "%)";
+      render();
+    }
+
+    function setCapacitor(val) {
+      robot.capPercent = parseInt(val, 10);
+      robot.capCharging = robot.capPercent > 0;
+      render();
+    }
+
+    // Direct Mouse / Touch Drag on Level Circle
+    const levelPad = document.getElementById('level-touch-pad');
+    let isDraggingPad = false;
+
+    function handlePadMove(clientX, clientY) {
+      const rect = levelPad.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+
+      // map -24..+24px to -25°..+25°
+      const rollDeg = Math.max(-25, Math.min(25, (dx / 24) * 25));
+      const pitchDeg = Math.max(-25, Math.min(25, (dy / 24) * 25));
+
+      setPreset(parseFloat(pitchDeg.toFixed(1)), parseFloat(rollDeg.toFixed(1)));
+    }
+
+    levelPad.addEventListener('pointerdown', (e) => {
+      isDraggingPad = true;
+      levelPad.setPointerCapture(e.pointerId);
+      handlePadMove(e.clientX, e.clientY);
+    });
+    levelPad.addEventListener('pointermove', (e) => {
+      if (isDraggingPad) handlePadMove(e.clientX, e.clientY);
+    });
+    levelPad.addEventListener('pointerup', (e) => {
+      isDraggingPad = false;
+    });
+
+    function render() {
+      // 1. Battery Top Bar
+      document.getElementById('txt-lipo-pct').textContent = robot.lipoPercent + '%';
+      document.getElementById('txt-lipo-volt').textContent = robot.lipoVoltage.toFixed(2) + ' V';
+      document.getElementById('bar-lipo').style.width = robot.lipoPercent + '%';
+
+      const isLowBat = robot.lipoPercent <= 20;
+      document.getElementById('txt-lipo-pct').className = "text-2xl font-black font-mono-num tracking-tight " + (isLowBat ? "text-[#FF3B30]" : "text-[#1D1D1F]");
+      document.getElementById('bar-lipo').className = "h-full rounded-full transition-all duration-300 " + (isLowBat ? "bg-[#FF3B30]" : "bg-[#1D1D1F]");
+
+      // 2. Capacitor State
+      let capLabel = 'Safe';
+      let isHigh = false;
+
+      if (robot.isDischarging) {
+        capLabel = 'Discharging';
+        isHigh = true;
+      } else if (robot.capCharging) {
+        capLabel = 'Charging';
+        isHigh = true;
+      } else if (robot.capPercent >= 90) {
+        capLabel = 'Ready';
+        isHigh = true;
+      }
+
+      document.getElementById('ctrl-cap-val').textContent = robot.capPercent + "% (" + capLabel + ")";
+      document.getElementById('txt-sensor-cappct').textContent = robot.capPercent + '%';
+      document.getElementById('txt-sensor-capmode').textContent = capLabel.toUpperCase();
+      document.getElementById('txt-sensor-capmode').className = "text-[10px] font-black " + (isHigh ? "text-[#FF3B30]" : "text-[#1D1D1F]");
+
+      // 3. Ball Sensor
+      const ballInd = document.getElementById('ball-indicator');
+      const ballTxt = document.getElementById('txt-ball-state');
+      const ctrlBall = document.getElementById('ctrl-ball-indicator');
+      const hdrBallDot = document.getElementById('hdr-ball-dot');
+      const cardBall = document.getElementById('card-ball');
+
+      if (robot.ballDetected) {
+        if (ballInd) ballInd.className = "w-2 h-2 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/40";
+        if (ballTxt) {
+          ballTxt.textContent = "YES";
+          ballTxt.className = "text-[10px] font-bold text-white";
+        }
+        if (cardBall) cardBall.className = "apple-glass-dark rounded-2xl px-2.5 py-1 flex items-center justify-between transition-all text-white";
+        if (ctrlBall) ctrlBall.className = "w-2 h-2 rounded-full bg-[#0071E3]";
+        if (hdrBallDot) hdrBallDot.className = "w-2 h-2 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/50 scale-100 opacity-100 transition-all duration-200";
+      } else {
+        if (ballInd) ballInd.className = "w-2 h-2 rounded-full bg-neutral-300";
+        if (ballTxt) {
+          ballTxt.textContent = "NO";
+          ballTxt.className = "text-[10px] font-bold text-[#86868B]";
+        }
+        if (cardBall) cardBall.className = "apple-glass rounded-2xl px-2.5 py-1 flex items-center justify-between transition-all text-[#1D1D1F]";
+        if (ctrlBall) ctrlBall.className = "w-2 h-2 rounded-full bg-neutral-300";
+        if (hdrBallDot) hdrBallDot.className = "w-2 h-2 rounded-full border border-black/15 bg-transparent scale-75 opacity-40 transition-all duration-200";
+      }
+
+      // 3.5 Large Interactive IMU & Attitude Widget
+      const imuCard = document.getElementById('card-imu-large');
+      const imuBubble = document.getElementById('imu-bubble');
+      const imuHorizon = document.getElementById('imu-horizon-line');
+      const imuBadge = document.getElementById('txt-imu-badge');
+      const imuPitchTxt = document.getElementById('txt-imu-pitch');
+      const imuRollTxt = document.getElementById('txt-imu-roll');
+      const imuGTxt = document.getElementById('txt-imu-g');
+      const imuSubTxt = document.getElementById('txt-imu-status-sub');
+      const mdImu = document.getElementById('md-imu');
+      const ctrlImu = document.getElementById('ctrl-imu-indicator');
+      const ctrlPitchVal = document.getElementById('ctrl-pitch-val');
+      const ctrlRollVal = document.getElementById('ctrl-roll-val');
+      const deviceContainer = document.getElementById('device-container');
+
+      if (ctrlPitchVal) ctrlPitchVal.textContent = (robot.imuPitch >= 0 ? '+' : '') + robot.imuPitch.toFixed(1) + '°';
+      if (ctrlRollVal) ctrlRollVal.textContent = (robot.imuRoll >= 0 ? '+' : '') + robot.imuRoll.toFixed(1) + '°';
+      if (imuPitchTxt) imuPitchTxt.textContent = (robot.imuPitch >= 0 ? '+' : '') + robot.imuPitch.toFixed(1) + '°';
+      if (imuRollTxt) imuRollTxt.textContent = (robot.imuRoll >= 0 ? '+' : '') + robot.imuRoll.toFixed(1) + '°';
+      if (imuGTxt) imuGTxt.textContent = robot.imuG.toFixed(2) + ' G';
+
+      // 角度から水準器バブルの変位を計算 (最大18px)
+      const bubbleX = Math.max(-18, Math.min(18, (robot.imuRoll / 25) * 18));
+      const bubbleY = Math.max(-18, Math.min(18, (robot.imuPitch / 25) * 18));
+
+      if (imuBubble) {
+        imuBubble.style.transform = `translate(${bubbleX}px, ${bubbleY}px)`;
+      }
+
+      // 地平線バーの回転と上下シフト (前傾/後傾 & ロール連動)
+      if (imuHorizon) {
+        imuHorizon.style.transform = `rotate(${-robot.imuRoll}deg) translateY(${-bubbleY * 0.6}px)`;
+      }
+
+      // デバイス本体の3Dチルト効果 (臨場感アップ)
+      if (deviceContainer) {
+        const tiltX = -robot.imuPitch * 0.4;
+        const tiltY = robot.imuRoll * 0.4;
+        deviceContainer.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      }
+
+      if (robot.imuStatus === 'LEVEL') {
+        if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all";
+        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#0071E3] shadow-md shadow-blue-500/40 relative";
+        if (imuBadge) {
+          imuBadge.textContent = "LEVEL";
+          imuBadge.className = "text-[10px] font-black tracking-wide text-[#0071E3] px-1.5 py-0.2 rounded-full bg-blue-50 border border-blue-200/50";
+        }
+        if (imuSubTxt) {
+          imuSubTxt.textContent = "Balanced";
+          imuSubTxt.className = "text-[#0071E3]";
+        }
+        if (mdImu) {
+          mdImu.textContent = "IMU OK";
+          mdImu.className = "text-[#1D1D1F]";
+        }
+        if (ctrlImu) {
+          ctrlImu.textContent = "LEVEL (0°)";
+          ctrlImu.className = "font-mono text-[#0071E3] font-bold text-[11px]";
+        }
+      } else if (robot.imuStatus === 'TILT') {
+        if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all border-amber-400/60 bg-amber-50/40";
+        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#FF9500] shadow-md shadow-amber-500/40 relative";
+        if (imuBadge) {
+          imuBadge.textContent = "TILT";
+          imuBadge.className = "text-[10px] font-black tracking-wide text-[#FF9500] px-1.5 py-0.2 rounded-full bg-amber-100 border border-amber-300/60";
+        }
+        if (imuSubTxt) {
+          imuSubTxt.textContent = "Tilted";
+          imuSubTxt.className = "text-[#FF9500]";
+        }
+        if (mdImu) {
+          mdImu.textContent = "IMU TILT";
+          mdImu.className = "text-[#FF9500]";
+        }
+        if (ctrlImu) {
+          ctrlImu.textContent = "TILT (" + (robot.imuPitch >= 0 ? '+' : '') + robot.imuPitch.toFixed(0) + "°)";
+          ctrlImu.className = "font-mono text-[#FF9500] font-bold text-[11px]";
+        }
+      } else if (robot.imuStatus === 'SHOCK') {
+        if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all border-red-400/60 bg-red-50/40";
+        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#FF3B30] shadow-md shadow-red-500/40 relative animate-ping";
+        if (imuBadge) {
+          imuBadge.textContent = "SHOCK";
+          imuBadge.className = "text-[10px] font-black tracking-wide text-[#FF3B30] px-1.5 py-0.2 rounded-full bg-red-100 border border-red-300/60";
+        }
+        if (imuSubTxt) {
+          imuSubTxt.textContent = "Impact detected";
+          imuSubTxt.className = "text-[#FF3B30]";
+        }
+        if (mdImu) {
+          mdImu.textContent = "IMU SHOCK";
+          mdImu.className = "text-[#FF3B30]";
+        }
+        if (ctrlImu) {
+          ctrlImu.textContent = "SHOCK (>2.5G)";
+          ctrlImu.className = "font-mono text-[#FF3B30] font-bold text-[11px]";
+        }
+      }
+
+      // 4. Wheel Speeds
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('w-' + (i + 1)).textContent = robot.wheelSpeed[i];
+      }
+      document.getElementById('ctrl-wheel-indicator').className = robot.wheelsRunning ? "w-2 h-2 rounded-full bg-[#34C759] animate-pulse" : "w-2 h-2 rounded-full bg-neutral-400";
+
+      // 5. Test Mode UI
+      document.getElementById('txt-test-capheader').textContent = "CAP " + robot.capPercent + "% · " + capLabel.toUpperCase();
+      document.getElementById('txt-test-capheader').className = "text-xs font-black tracking-wide " + (isHigh ? "text-[#FF3B30]" : "text-[#1D1D1F]");
+      document.getElementById('txt-test-capsub').textContent = isHigh ? "High voltage" : "Not charged";
+
+      // Dribbler
+      const dribblerBtn = document.getElementById('btn-dribbler');
+      const dribblerSub = document.getElementById('txt-dribbler-sub');
+      if (robot.dribblerOn) {
+        dribblerBtn.className = "apple-btn apple-glass-dark text-white rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center";
+        dribblerSub.className = "text-[9px] font-medium text-white/80";
+        dribblerSub.textContent = "RUNNING";
+      } else {
+        dribblerBtn.className = "apple-btn apple-glass rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center";
+        dribblerSub.className = "text-[9px] font-medium text-[#86868B]";
+        dribblerSub.textContent = "STOPPED";
+      }
+
+      // Motor Test
+      const motorBtn = document.getElementById('btn-motor');
+      const motorSub = document.getElementById('txt-motor-sub');
+      if (robot.isMotorTesting) {
+        motorBtn.className = "apple-btn apple-glass-dark text-white rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center";
+        motorSub.className = "text-[9px] font-medium text-white/80";
+        motorSub.textContent = "Stopping " + robot.motorSec + "s";
+      } else {
+        motorBtn.className = "apple-btn apple-glass rounded-2xl h-[56px] flex flex-col items-center justify-center p-1.5 text-center";
+        motorSub.className = "text-[9px] font-medium text-[#86868B]";
+        motorSub.textContent = "3s Auto Stop";
+      }
+
+      // Sidebar: Charge / Discharge
+      const chgBtn = document.getElementById('btn-charge-toggle');
+      const chgMain = document.getElementById('txt-charge-main');
+      const chgSub = document.getElementById('txt-charge-sub');
+
+      if (!isHigh) {
+        chgBtn.className = "apple-btn w-full h-[66px] rounded-2xl apple-glass flex flex-col items-center justify-center p-1 transition-all";
+        chgMain.textContent = "Charge";
+        chgMain.className = "text-xs font-black text-[#1D1D1F]";
+        chgSub.textContent = "Start";
+        chgSub.className = "text-[9px] font-bold text-[#86868B] mt-0.5";
+      } else {
+        chgBtn.className = "apple-btn w-full h-[66px] rounded-2xl border border-[#FF3B30]/30 bg-[#FFF2F2] flex flex-col items-center justify-center p-1 transition-all";
+        chgMain.textContent = "Dischg";
+        chgMain.className = "text-xs font-black text-[#FF3B30]";
+        chgSub.textContent = robot.isDischarging ? "Discharge" : (robot.capCharging ? "Charging" : "High Volt");
+        chgSub.className = "text-[9px] font-bold text-[#FF3B30] mt-0.5";
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
