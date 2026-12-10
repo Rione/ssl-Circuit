@@ -87,7 +87,36 @@ void setup() {
 }
 
 void main_app() {
+      static Timer dipModeTimer;
+      static uint8_t dipCandidate = robot.info.runMode;
+
+      dipModeTimer.reset();
+
       while (1) {
+            uint8_t dipMode = (robot.swImu.read() == 1) ? 0 : 1;
+
+            if (dipMode != dipCandidate) {
+                  dipCandidate = dipMode;
+                  dipModeTimer.reset();
+            } else if (dipCandidate != robot.info.runMode && dipModeTimer.read_ms() >= 50) {
+                  uint8_t oldMode = robot.info.runMode;
+
+                  if (oldMode == 0) {
+                        mainMode.after();
+                  } else {
+                        cameraMode.after();
+                  }
+
+                  robot.info.runMode = dipCandidate;
+                  stopRobot(500);
+
+                  if (robot.info.runMode == 0) {
+                        mainMode.before();
+                  } else {
+                        cameraMode.before();
+                  }
+            }
+
             if (robot.info.runMode == 0) {
                   mainMode.loop();
             } else {
