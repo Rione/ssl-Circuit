@@ -249,43 +249,43 @@ void UIRenderer::drawSensorView(const RobotState& state) {
     }
   }
 
-  // 2. 中段: ★大型 IMU & ATTITUDE モーションカード (H: 70px)
+  // 2. 中段: ★大型 IMU & G-METER モーションカード (H: 70px)
   {
     int y = 102;
     int h = 70;
-    uint16_t border = (state.imu.status == IMU_ERROR) ? UITheme::COLOR_DANGER :
-                      (state.imu.status == IMU_SHOCK) ? UITheme::COLOR_DANGER :
-                      (state.imu.status == IMU_TILT)  ? UITheme::COLOR_WARNING : UITheme::COLOR_BORDER;
+    uint16_t border = (state.imu.status == IMU_ERROR)  ? UITheme::COLOR_DANGER :
+                      (state.imu.status == IMU_SHOCK)  ? UITheme::COLOR_DANGER :
+                      (state.imu.status == IMU_ACTIVE) ? UITheme::COLOR_ACCENT : UITheme::COLOR_BORDER;
     drawCard(x, y, w, h, UITheme::COLOR_CARD_BG, border);
 
-    // --- 左側: 大型グラフィカル水準器 (Artificial Horizon / Bubble Level) ---
+    // --- 左側: 2D Gメーター (Acceleration Circle) ---
     int cx = x + 38;
     int cy = y + 35;
 
-    // 外枠円 (半径 24)
+    // 外枠円 (半径 24: 最大±2.0G目安)
     sprite->drawCircle(cx, cy, 24, UITheme::COLOR_BORDER);
     // 十字クロスヘア
     sprite->drawFastHLine(cx - 20, cy, 41, UITheme::COLOR_BG);
     sprite->drawFastVLine(cx, cy - 20, 41, UITheme::COLOR_BG);
-    // センターリング (水平ターゲット: 半径 8)
-    sprite->drawCircle(cx, cy, 8, UITheme::COLOR_BORDER);
+    // 1.0G 目安リング (半径 12)
+    sprite->drawCircle(cx, cy, 12, UITheme::COLOR_BORDER);
 
-    // 連動して動くバブル (気泡ドット: 半径 5)
+    // 連動して動く Gボールドット (半径 5)
     int bx = constrain(cx + state.imu.dotOffsetX, cx - 18, cx + 18);
     int by = constrain(cy + state.imu.dotOffsetY, cy - 18, cy + 18);
-    uint16_t bCol = (state.imu.status == IMU_ERROR) ? UITheme::COLOR_DANGER :
-                    (state.imu.status == IMU_SHOCK) ? UITheme::COLOR_DANGER :
-                    (state.imu.status == IMU_TILT)  ? UITheme::COLOR_WARNING : UITheme::COLOR_ACCENT;
+    uint16_t bCol = (state.imu.status == IMU_ERROR)  ? UITheme::COLOR_DANGER :
+                    (state.imu.status == IMU_SHOCK)  ? UITheme::COLOR_DANGER :
+                    (state.imu.accelG >= 1.0f)       ? UITheme::COLOR_WARNING : UITheme::COLOR_ACCENT;
     sprite->fillCircle(bx, by, 5, bCol);
     sprite->fillCircle(bx - 1, by - 1, 1, UITheme::COLOR_TEXT_WHITE); // Apple風ハイライト
 
-    // --- 右側: 詳細モーション＆姿勢データ ---
+    // --- 右側: 詳細加速度データ ---
     int dataX = x + 74;
 
     // 上段: タイトル ＆ ステータスバッジ
     sprite->setTextDatum(TL_DATUM);
     sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
-    sprite->drawString("ATTITUDE / IMU", dataX, y + 8, 2);
+    sprite->drawString("ACCEL / IMU", dataX, y + 8, 2);
 
     sprite->setTextDatum(TR_DATUM);
     if (!state.imu.ok || state.imu.status == IMU_ERROR) {
@@ -294,24 +294,24 @@ void UIRenderer::drawSensorView(const RobotState& state) {
     } else if (state.imu.status == IMU_SHOCK) {
       sprite->setTextColor(UITheme::COLOR_DANGER, UITheme::COLOR_CARD_BG);
       sprite->drawString("SHOCK", x + w - 10, y + 8, 2);
-    } else if (state.imu.status == IMU_TILT) {
-      sprite->setTextColor(UITheme::COLOR_WARNING, UITheme::COLOR_CARD_BG);
-      sprite->drawString("TILT", x + w - 10, y + 8, 2);
-    } else {
+    } else if (state.imu.status == IMU_ACTIVE) {
       sprite->setTextColor(UITheme::COLOR_ACCENT, UITheme::COLOR_CARD_BG);
-      sprite->drawString("LEVEL", x + w - 10, y + 8, 2);
+      sprite->drawString("DRIVE", x + w - 10, y + 8, 2);
+    } else {
+      sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
+      sprite->drawString("IDLE", x + w - 10, y + 8, 2);
     }
 
-    // 中段: ピッチ & ロール角度 (Font 2)
+    // 中段: 前後 X / 左右 Y 加速度 [G] (Font 2)
     sprite->setTextDatum(TL_DATUM);
     sprite->setTextColor(UITheme::COLOR_TEXT_MAIN, UITheme::COLOR_CARD_BG);
-    char angBuf[32];
-    snprintf(angBuf, sizeof(angBuf), "P:%+.1f R:%+.1f", state.imu.pitch, state.imu.roll);
-    sprite->drawString(angBuf, dataX, y + 28, 2);
+    char accBuf[32];
+    snprintf(accBuf, sizeof(accBuf), "X:%+.2f Y:%+.2f", state.imu.accelX, state.imu.accelY);
+    sprite->drawString(accBuf, dataX, y + 28, 2);
 
-    // 下段: 加速度 G値 (Font 2)
+    // 下段: 合成加速度 G値 (Font 2)
     char gBuf[24];
-    snprintf(gBuf, sizeof(gBuf), "Acc: %.2f G", state.imu.accelG);
+    snprintf(gBuf, sizeof(gBuf), "Total: %.2f G", state.imu.accelG);
     sprite->setTextColor(UITheme::COLOR_TEXT_MUTED, UITheme::COLOR_CARD_BG);
     sprite->drawString(gBuf, dataX, y + 48, 2);
   }

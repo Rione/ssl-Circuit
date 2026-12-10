@@ -84,7 +84,7 @@
       <div class="flex items-center gap-2.5">
         <div class="w-2.5 h-2.5 rounded-full bg-[#0071E3] shadow-sm shadow-blue-500/50 animate-pulse"></div>
         <h1 class="text-sm font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
-          MainBoard Display <span class="text-[#86868B] font-normal">· Apple Design Edition with Interactive IMU</span>
+          MainBoard Display <span class="text-[#86868B] font-normal">· Apple Design Edition with Interactive G-Meter</span>
         </h1>
       </div>
       <div class="flex items-center gap-2 text-xs text-[#86868B]">
@@ -97,7 +97,7 @@
     <!-- Main Container -->
     <div class="flex flex-col lg:flex-row gap-6 items-center justify-center" style="perspective: 1200px;">
 
-      <!-- Physical Display Mockup (320x240) with 3D Attitude Tilt -->
+      <!-- Physical Display Mockup (320x240) -->
       <div id="device-container" class="device-shell rounded-[36px] bg-[#2C2C2E] p-4 relative">
         <div class="absolute inset-0 rounded-[36px] border border-white/20 pointer-events-none"></div>
 
@@ -164,40 +164,37 @@
                 </div>
               </div>
 
-              <!-- 2. Main Star: Large Interactive IMU & Attitude Widget (H: 72px) -->
+              <!-- 2. Main Star: Large Interactive IMU & 2D G-Meter Widget (H: 72px) -->
               <div id="card-imu-large" class="apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all">
                 
-                <!-- Large Graphical Level (Artificial Horizon + Draggable Bubble) -->
-                <div id="level-touch-pad" class="level-ring-container relative w-12 h-12 rounded-full border border-black/15 flex items-center justify-center bg-black/[0.02] shrink-0 overflow-hidden shadow-inner" title="Click & Drag to Tilt!">
-                  <!-- Rotating Horizon Line (Fore-tilt & Roll Indicator) -->
-                  <div id="imu-horizon-line" class="absolute w-14 h-[1.5px] bg-[#0071E3]/30 transition-transform duration-75 pointer-events-none" style="transform: rotate(0deg) translateY(0px);"></div>
-                  
+                <!-- Large Graphical 2D G-Meter (Draggable Acceleration Ball) -->
+                <div id="level-touch-pad" class="level-ring-container relative w-12 h-12 rounded-full border border-black/15 flex items-center justify-center bg-black/[0.02] shrink-0 overflow-hidden shadow-inner" title="ドラッグして加速度Gを操作">
                   <!-- Static Crosshairs -->
                   <div class="absolute w-10 h-[1px] bg-black/10 pointer-events-none"></div>
                   <div class="absolute h-10 w-[1px] bg-black/10 pointer-events-none"></div>
                   
-                  <!-- Target Center Ring -->
-                  <div class="w-5 h-5 rounded-full border border-black/20 absolute pointer-events-none"></div>
+                  <!-- 1.0G Reference Ring -->
+                  <div class="w-6 h-6 rounded-full border border-black/15 pointer-events-none"></div>
                   
-                  <!-- Floating Fluid Bubble (Real-time 2D offset) -->
+                  <!-- Floating G-Ball (Real-time 2D offset) -->
                   <div id="imu-bubble" class="w-3.5 h-3.5 rounded-full bg-[#0071E3] shadow-md shadow-blue-500/40 relative pointer-events-none" style="transform: translate(0px, 0px); transition: transform 0.08s ease-out;">
                     <div class="w-1 h-1 rounded-full bg-white/90 absolute top-0.5 left-0.5"></div>
                   </div>
                 </div>
 
-                <!-- Attitude & Motion Data -->
+                <!-- Acceleration Data -->
                 <div class="flex-1 flex flex-col justify-between h-full py-0.5">
                   <div class="flex items-center justify-between">
-                    <span class="text-[9px] font-bold tracking-wider text-[#86868B] uppercase">ATTITUDE / IMU</span>
-                    <span id="txt-imu-badge" class="text-[10px] font-black tracking-wide text-[#0071E3] px-1.5 py-0.2 rounded-full bg-blue-50 border border-blue-200/50">LEVEL</span>
+                    <span class="text-[9px] font-bold tracking-wider text-[#86868B] uppercase">ACCEL / IMU</span>
+                    <span id="txt-imu-badge" class="text-[10px] font-black tracking-wide text-[#86868B] px-1.5 py-0.2 rounded-full bg-neutral-100 border border-black/10">IDLE</span>
                   </div>
                   <div class="flex items-baseline justify-between font-mono-num text-xs font-bold text-[#1D1D1F]">
-                    <span>P: <span id="txt-imu-pitch">+0.0°</span></span>
-                    <span>R: <span id="txt-imu-roll">+0.0°</span></span>
+                    <span>X: <span id="txt-imu-ax">+0.00</span></span>
+                    <span>Y: <span id="txt-imu-ay">+0.00</span></span>
                   </div>
                   <div class="flex items-center justify-between text-[9px] font-semibold text-[#86868B]">
-                    <span>Acc: <span id="txt-imu-g" class="font-mono-num text-[#1D1D1F]">1.00 G</span></span>
-                    <span id="txt-imu-status-sub" class="text-[#0071E3]">Balanced</span>
+                    <span>Total: <span id="txt-imu-g" class="font-mono-num text-[#1D1D1F]">0.00 G</span></span>
+                    <span id="txt-imu-status-sub" class="text-[#86868B]">Stationary</span>
                   </div>
                 </div>
               </div>
@@ -301,7 +298,7 @@
         <div class="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
           <div>
             <h2 class="text-sm font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">Live Simulation Desk</h2>
-            <p class="text-[11px] text-[#86868B]">Real-time Hardware & Attitude Control</p>
+            <p class="text-[11px] text-[#86868B]">Real-time Hardware & Acceleration Control</p>
           </div>
           <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-[#0071E3]/10 text-[#0071E3]">50 FPS</span>
         </div>
@@ -337,50 +334,50 @@
           </button>
         </div>
 
-        <!-- Interactive Attitude & Fore-tilt (前傾/左右傾き) Control -->
+        <!-- Interactive 2D Acceleration (G-Meter) Control -->
         <div class="space-y-2 pt-2 border-t border-black/5 dark:border-white/10">
           <div class="flex justify-between items-center text-xs font-semibold">
-            <span class="text-[#1D1D1F] dark:text-[#F5F5F7]">Interactive Attitude (前傾・傾き)</span>
-            <span id="ctrl-imu-indicator" class="font-mono text-[#0071E3] font-bold text-[11px]">LEVEL (0°)</span>
+            <span class="text-[#1D1D1F] dark:text-[#F5F5F7]">Interactive Accel (G-Meter)</span>
+            <span id="ctrl-imu-indicator" class="font-mono text-[#86868B] font-bold text-[11px]">IDLE (0.00 G)</span>
           </div>
 
-          <!-- Pitch (前傾・後傾) Slider -->
+          <!-- Accel X (前後加速度) Slider -->
           <div class="space-y-1">
             <div class="flex justify-between text-[11px]">
-              <span class="text-[#86868B]">Pitch (前傾 ＋ / 後傾 −):</span>
-              <span id="ctrl-pitch-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">+0.0°</span>
+              <span class="text-[#86868B]">Accel X (減速 − / 加速 ＋):</span>
+              <span id="ctrl-ax-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">+0.00 G</span>
             </div>
-            <input type="range" min="-25" max="25" step="0.5" value="0" id="ctrl-pitch-slider" oninput="setImuPitch(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
+            <input type="range" min="-1.5" max="1.5" step="0.05" value="0" id="ctrl-ax-slider" oninput="setAccelX(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
           </div>
 
-          <!-- Roll (左右傾き) Slider -->
+          <!-- Accel Y (左右加速度) Slider -->
           <div class="space-y-1">
             <div class="flex justify-between text-[11px]">
-              <span class="text-[#86868B]">Roll (左傾 − / 右傾 ＋):</span>
-              <span id="ctrl-roll-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">+0.0°</span>
+              <span class="text-[#86868B]">Accel Y (左G − / 右G ＋):</span>
+              <span id="ctrl-ay-val" class="font-mono-num font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">+0.00 G</span>
             </div>
-            <input type="range" min="-25" max="25" step="0.5" value="0" id="ctrl-roll-slider" oninput="setImuRoll(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
+            <input type="range" min="-1.5" max="1.5" step="0.05" value="0" id="ctrl-ay-slider" oninput="setAccelY(this.value)" class="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-[#0071E3]">
           </div>
 
-          <!-- Quick Attitude Presets -->
+          <!-- Quick Acceleration Presets -->
           <div class="grid grid-cols-3 gap-1.5 pt-1">
-            <button onclick="setPreset(15, 0)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
-              前傾 +15°
+            <button onclick="setAccelPreset(0.8, 0)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              急加速 +0.8G
             </button>
-            <button onclick="setPreset(-15, 0)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
-              後傾 -15°
+            <button onclick="setAccelPreset(-0.8, 0)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              ブレーキ -0.8G
             </button>
-            <button onclick="setPreset(0, 15)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
-              右傾 +15°
+            <button onclick="setAccelPreset(0, 0.8)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              右G +0.8G
             </button>
-            <button onclick="setPreset(0, -15)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
-              左傾 -15°
+            <button onclick="setAccelPreset(0, -0.8)" class="apple-btn py-1 px-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-[10px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-center">
+              左G -0.8G
             </button>
-            <button onclick="resetImuLevel()" class="apple-btn py-1 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[10px] font-semibold text-[#0071E3] text-center">
-              水平 (0°)
+            <button onclick="resetImuIdle()" class="apple-btn py-1 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[10px] font-semibold text-[#0071E3] text-center">
+              停止 (0G)
             </button>
             <button onclick="triggerShock()" class="apple-btn py-1 px-2 rounded-xl bg-red-50 dark:bg-red-950/40 text-[10px] font-semibold text-[#FF3B30] text-center">
-              衝撃 (3G)
+              衝突 (2.5G)
             </button>
           </div>
         </div>
@@ -388,8 +385,8 @@
         <div class="p-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/5 text-[11px] text-[#86868B] space-y-1">
           <div class="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">💡 Tips:</div>
           <ul class="list-disc pl-4 space-y-0.5">
-            <li><strong>水準器サークルを直接ドラッグ</strong>しても傾きを操作できます！</li>
-            <li>傾きに合わせて<strong>本体デバイス自体も3Dチルト</strong>します。</li>
+            <li><strong>Gメーターの円を直接ドラッグ</strong>して前後・左右の加速度を動かせます！</li>
+            <li>上方向が前進加速 (+X)、左右が横G (±Y) に対応します。</li>
           </ul>
         </div>
       </div>
@@ -406,10 +403,11 @@
       capPercent: 0,
       isDischarging: false,
       ballDetected: true,
-      imuStatus: 'LEVEL',
-      imuPitch: 0.0,
-      imuRoll: 0.0,
-      imuG: 1.00,
+      imuStatus: 'IDLE',
+      imuAx: 0.0,
+      imuAy: 0.0,
+      imuG: 0.00,
+      imuShockActive: false,
       wheelsRunning: false,
       wheelSpeed: [0.0, 0.0, 0.0, 0.0],
       dribblerOn: false,
@@ -418,50 +416,60 @@
       motorTimer: null
     };
 
-    function setImuPitch(val) {
-      robot.imuPitch = parseFloat(val);
+    function setAccelX(val) {
+      robot.imuAx = parseFloat(val);
+      robot.imuShockActive = false;
       updateImuPhysics();
       render();
     }
 
-    function setImuRoll(val) {
-      robot.imuRoll = parseFloat(val);
+    function setAccelY(val) {
+      robot.imuAy = parseFloat(val);
+      robot.imuShockActive = false;
       updateImuPhysics();
       render();
     }
 
-    function setPreset(pitch, roll) {
-      robot.imuPitch = pitch;
-      robot.imuRoll = roll;
-      robot.imuG = 1.00;
-      document.getElementById('ctrl-pitch-slider').value = pitch;
-      document.getElementById('ctrl-roll-slider').value = roll;
+    function setAccelPreset(ax, ay) {
+      robot.imuAx = ax;
+      robot.imuAy = ay;
+      robot.imuShockActive = false;
+      document.getElementById('ctrl-ax-slider').value = ax;
+      document.getElementById('ctrl-ay-slider').value = ay;
       updateImuPhysics();
       render();
     }
 
-    function resetImuLevel() {
-      setPreset(0, 0);
+    function resetImuIdle() {
+      setAccelPreset(0, 0);
     }
 
     function triggerShock() {
-      robot.imuG = 2.95;
+      robot.imuAx = -1.2;
+      robot.imuAy = 0.6;
+      robot.imuG = 2.50;
+      robot.imuShockActive = true;
       robot.imuStatus = 'SHOCK';
+      document.getElementById('ctrl-ax-slider').value = robot.imuAx;
+      document.getElementById('ctrl-ay-slider').value = robot.imuAy;
       render();
       setTimeout(() => {
-        robot.imuG = 1.00;
-        updateImuPhysics();
-        render();
+        robot.imuShockActive = false;
+        setAccelPreset(0, 0);
       }, 750);
     }
 
     function updateImuPhysics() {
-      if (robot.imuG >= 2.5) {
+      const planarG = Math.hypot(robot.imuAx, robot.imuAy);
+      if (!robot.imuShockActive) {
+        robot.imuG = planarG;
+      }
+      if (robot.imuG >= 2.0) {
         robot.imuStatus = 'SHOCK';
-      } else if (Math.abs(robot.imuPitch) >= 5.0 || Math.abs(robot.imuRoll) >= 5.0) {
-        robot.imuStatus = 'TILT';
+      } else if (robot.imuG >= 0.15) {
+        robot.imuStatus = 'DRIVE';
       } else {
-        robot.imuStatus = 'LEVEL';
+        robot.imuStatus = 'IDLE';
       }
     }
 
@@ -619,7 +627,7 @@
       render();
     }
 
-    // Direct Mouse / Touch Drag on Level Circle
+    // Direct Mouse / Touch Drag on 2D G-Meter Circle
     const levelPad = document.getElementById('level-touch-pad');
     let isDraggingPad = false;
 
@@ -630,11 +638,11 @@
       const dx = clientX - cx;
       const dy = clientY - cy;
 
-      // map -24..+24px to -25°..+25°
-      const rollDeg = Math.max(-25, Math.min(25, (dx / 24) * 25));
-      const pitchDeg = Math.max(-25, Math.min(25, (dy / 24) * 25));
+      // map -18..+18px to -1.5..+1.5 G (up = +accelX, right = +accelY)
+      const ay = Math.max(-1.5, Math.min(1.5, (dx / 18) * 1.5));
+      const ax = Math.max(-1.5, Math.min(1.5, (-dy / 18) * 1.5));
 
-      setPreset(parseFloat(pitchDeg.toFixed(1)), parseFloat(rollDeg.toFixed(1)));
+      setAccelPreset(parseFloat(ax.toFixed(2)), parseFloat(ay.toFixed(2)));
     }
 
     levelPad.addEventListener('pointerdown', (e) => {
@@ -706,88 +714,75 @@
         if (hdrBallDot) hdrBallDot.className = "w-2 h-2 rounded-full border border-black/15 bg-transparent scale-75 opacity-40 transition-all duration-200";
       }
 
-      // 3.5 Large Interactive IMU & Attitude Widget
+      // 3.5 Large Interactive IMU & 2D G-Meter Widget
       const imuCard = document.getElementById('card-imu-large');
       const imuBubble = document.getElementById('imu-bubble');
-      const imuHorizon = document.getElementById('imu-horizon-line');
       const imuBadge = document.getElementById('txt-imu-badge');
-      const imuPitchTxt = document.getElementById('txt-imu-pitch');
-      const imuRollTxt = document.getElementById('txt-imu-roll');
+      const imuAxTxt = document.getElementById('txt-imu-ax');
+      const imuAyTxt = document.getElementById('txt-imu-ay');
       const imuGTxt = document.getElementById('txt-imu-g');
       const imuSubTxt = document.getElementById('txt-imu-status-sub');
       const mdImu = document.getElementById('md-imu');
       const ctrlImu = document.getElementById('ctrl-imu-indicator');
-      const ctrlPitchVal = document.getElementById('ctrl-pitch-val');
-      const ctrlRollVal = document.getElementById('ctrl-roll-val');
-      const deviceContainer = document.getElementById('device-container');
+      const ctrlAxVal = document.getElementById('ctrl-ax-val');
+      const ctrlAyVal = document.getElementById('ctrl-ay-val');
 
-      if (ctrlPitchVal) ctrlPitchVal.textContent = (robot.imuPitch >= 0 ? '+' : '') + robot.imuPitch.toFixed(1) + '°';
-      if (ctrlRollVal) ctrlRollVal.textContent = (robot.imuRoll >= 0 ? '+' : '') + robot.imuRoll.toFixed(1) + '°';
-      if (imuPitchTxt) imuPitchTxt.textContent = (robot.imuPitch >= 0 ? '+' : '') + robot.imuPitch.toFixed(1) + '°';
-      if (imuRollTxt) imuRollTxt.textContent = (robot.imuRoll >= 0 ? '+' : '') + robot.imuRoll.toFixed(1) + '°';
+      if (ctrlAxVal) ctrlAxVal.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(2) + ' G';
+      if (ctrlAyVal) ctrlAyVal.textContent = (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(2) + ' G';
+      if (imuAxTxt) imuAxTxt.textContent = (robot.imuAx >= 0 ? '+' : '') + robot.imuAx.toFixed(2);
+      if (imuAyTxt) imuAyTxt.textContent = (robot.imuAy >= 0 ? '+' : '') + robot.imuAy.toFixed(2);
       if (imuGTxt) imuGTxt.textContent = robot.imuG.toFixed(2) + ' G';
 
-      // 角度から水準器バブルの変位を計算 (最大18px)
-      const bubbleX = Math.max(-18, Math.min(18, (robot.imuRoll / 25) * 18));
-      const bubbleY = Math.max(-18, Math.min(18, (robot.imuPitch / 25) * 18));
+      // 加速度[G]からGボールドットの変位を計算 (1.0G = 12px, 最大±18px)
+      const bubbleX = Math.max(-18, Math.min(18, robot.imuAy * 12));
+      const bubbleY = Math.max(-18, Math.min(18, -robot.imuAx * 12));
 
       if (imuBubble) {
         imuBubble.style.transform = `translate(${bubbleX}px, ${bubbleY}px)`;
       }
 
-      // 地平線バーの回転と上下シフト (前傾/後傾 & ロール連動)
-      if (imuHorizon) {
-        imuHorizon.style.transform = `rotate(${-robot.imuRoll}deg) translateY(${-bubbleY * 0.6}px)`;
-      }
-
-      // デバイス本体の3Dチルト効果 (臨場感アップ)
-      if (deviceContainer) {
-        const tiltX = -robot.imuPitch * 0.4;
-        const tiltY = robot.imuRoll * 0.4;
-        deviceContainer.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-      }
-
-      if (robot.imuStatus === 'LEVEL') {
+      if (robot.imuStatus === 'IDLE') {
         if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all";
-        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#0071E3] shadow-md shadow-blue-500/40 relative";
+        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#0071E3] shadow-md shadow-blue-500/40 relative pointer-events-none";
         if (imuBadge) {
-          imuBadge.textContent = "LEVEL";
-          imuBadge.className = "text-[10px] font-black tracking-wide text-[#0071E3] px-1.5 py-0.2 rounded-full bg-blue-50 border border-blue-200/50";
+          imuBadge.textContent = "IDLE";
+          imuBadge.className = "text-[10px] font-black tracking-wide text-[#86868B] px-1.5 py-0.2 rounded-full bg-neutral-100 border border-black/10";
         }
         if (imuSubTxt) {
-          imuSubTxt.textContent = "Balanced";
-          imuSubTxt.className = "text-[#0071E3]";
+          imuSubTxt.textContent = "Stationary";
+          imuSubTxt.className = "text-[#86868B]";
         }
         if (mdImu) {
           mdImu.textContent = "IMU OK";
           mdImu.className = "text-[#1D1D1F]";
         }
         if (ctrlImu) {
-          ctrlImu.textContent = "LEVEL (0°)";
-          ctrlImu.className = "font-mono text-[#0071E3] font-bold text-[11px]";
+          ctrlImu.textContent = "IDLE (0.00 G)";
+          ctrlImu.className = "font-mono text-[#86868B] font-bold text-[11px]";
         }
-      } else if (robot.imuStatus === 'TILT') {
-        if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all border-amber-400/60 bg-amber-50/40";
-        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#FF9500] shadow-md shadow-amber-500/40 relative";
+      } else if (robot.imuStatus === 'DRIVE') {
+        const isHighG = robot.imuG >= 1.0;
+        if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all border-[#0071E3]/40 bg-blue-50/30";
+        if (imuBubble) imuBubble.className = `w-3.5 h-3.5 rounded-full ${isHighG ? 'bg-[#FF9500] shadow-amber-500/40' : 'bg-[#0071E3] shadow-blue-500/40'} shadow-md relative pointer-events-none`;
         if (imuBadge) {
-          imuBadge.textContent = "TILT";
-          imuBadge.className = "text-[10px] font-black tracking-wide text-[#FF9500] px-1.5 py-0.2 rounded-full bg-amber-100 border border-amber-300/60";
+          imuBadge.textContent = "DRIVE";
+          imuBadge.className = "text-[10px] font-black tracking-wide text-[#0071E3] px-1.5 py-0.2 rounded-full bg-blue-50 border border-blue-200/60";
         }
         if (imuSubTxt) {
-          imuSubTxt.textContent = "Tilted";
-          imuSubTxt.className = "text-[#FF9500]";
+          imuSubTxt.textContent = isHighG ? "High G" : "Accelerating";
+          imuSubTxt.className = isHighG ? "text-[#FF9500]" : "text-[#0071E3]";
         }
         if (mdImu) {
-          mdImu.textContent = "IMU TILT";
-          mdImu.className = "text-[#FF9500]";
+          mdImu.textContent = "IMU OK";
+          mdImu.className = "text-[#1D1D1F]";
         }
         if (ctrlImu) {
-          ctrlImu.textContent = "TILT (" + (robot.imuPitch >= 0 ? '+' : '') + robot.imuPitch.toFixed(0) + "°)";
-          ctrlImu.className = "font-mono text-[#FF9500] font-bold text-[11px]";
+          ctrlImu.textContent = "DRIVE (" + robot.imuG.toFixed(2) + " G)";
+          ctrlImu.className = "font-mono text-[#0071E3] font-bold text-[11px]";
         }
       } else if (robot.imuStatus === 'SHOCK') {
         if (imuCard) imuCard.className = "apple-glass rounded-2xl p-2 flex items-center gap-2.5 h-[72px] transition-all border-red-400/60 bg-red-50/40";
-        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#FF3B30] shadow-md shadow-red-500/40 relative animate-ping";
+        if (imuBubble) imuBubble.className = "w-3.5 h-3.5 rounded-full bg-[#FF3B30] shadow-md shadow-red-500/40 relative animate-ping pointer-events-none";
         if (imuBadge) {
           imuBadge.textContent = "SHOCK";
           imuBadge.className = "text-[10px] font-black tracking-wide text-[#FF3B30] px-1.5 py-0.2 rounded-full bg-red-100 border border-red-300/60";
@@ -801,7 +796,7 @@
           mdImu.className = "text-[#FF3B30]";
         }
         if (ctrlImu) {
-          ctrlImu.textContent = "SHOCK (>2.5G)";
+          ctrlImu.textContent = "SHOCK (>=2.0G)";
           ctrlImu.className = "font-mono text-[#FF3B30] font-bold text-[11px]";
         }
       }

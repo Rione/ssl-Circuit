@@ -14,10 +14,10 @@ enum CapStatusMode : uint8_t {
 };
 
 enum ImuStatusMode : uint8_t {
-  IMU_LEVEL = 0,   // 水平・正常
-  IMU_TILT  = 1,   // 傾き・スタック
-  IMU_SHOCK = 2,   // 衝突・衝撃検知
-  IMU_ERROR = 3    // 通信エラー・未接続
+  IMU_IDLE   = 0,  // 静止・定常
+  IMU_ACTIVE = 1,  // 加減速・移動中
+  IMU_SHOCK  = 2,  // 衝突・衝撃検知
+  IMU_ERROR  = 3   // 通信エラー・未接続
 };
 
 enum DirtyFlag : uint8_t {
@@ -35,12 +35,12 @@ struct MotorState {
 
 struct ImuState {
   bool ok = true;
-  ImuStatusMode status = IMU_LEVEL;
-  float pitch = 0.0f;    // 前後傾き角度 [deg] (-90〜+90)
-  float roll = 0.0f;     // 左右傾き角度 [deg] (-90〜+90)
-  float accelG = 1.00f;  // 合成加速度 [G] (通常 1.00G)
-  int8_t dotOffsetX = 0; // 水準器ドット変位 (-18〜+18)
-  int8_t dotOffsetY = 0; // 水準器ドット変位 (-18〜+18)
+  ImuStatusMode status = IMU_IDLE;
+  float accelX = 0.0f;   // 前後加速度 [G] (+加速 / -減速)
+  float accelY = 0.0f;   // 左右加速度 [G] (+右G / -左G)
+  float accelG = 0.0f;   // 水平合成加速度 [G]
+  int8_t dotOffsetX = 0; // Gメータードット変位 (-18〜+18)
+  int8_t dotOffsetY = 0; // Gメータードット変位 (-18〜+18)
 };
 
 struct RobotState {

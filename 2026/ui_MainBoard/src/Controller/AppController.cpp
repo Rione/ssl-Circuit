@@ -183,23 +183,27 @@ void AppController::updateTimers(RobotState& state) {
     }
   }
 
-  // IMU水準器ドットの連動計算 (ロール/ピッチ角度からバブル座標とステータスを自動更新)
-  int targetX = constrain((int)(state.imu.roll * 1.2f), -16, 16);
-  int targetY = constrain((int)(state.imu.pitch * 1.2f), -16, 16);
+  // IMU Gメータードットの連動計算 (前後/左右加速度[G]から座標とステータスを更新: 1.0G = 12px)
+  int targetX = constrain((int)(state.imu.accelY * 12.0f), -18, 18);
+  int targetY = constrain((int)(-state.imu.accelX * 12.0f), -18, 18);
+  float planarG = sqrtf(state.imu.accelX * state.imu.accelX + state.imu.accelY * state.imu.accelY);
+  float effectiveG = (state.imu.accelG > planarG) ? state.imu.accelG : planarG;
 
-  // 姿勢判定 (5度以上でTILT、2.5G以上でSHOCK)
-  ImuStatusMode newStatus = IMU_LEVEL;
+  // 状態判定 (0.15G以上でDRIVE、2.0G以上でSHOCK)
+  ImuStatusMode newStatus = IMU_IDLE;
   if (!state.imu.ok) {
     newStatus = IMU_ERROR;
-  } else if (state.imu.accelG >= 2.5f) {
+  } else if (effectiveG >= 2.0f) {
     newStatus = IMU_SHOCK;
-  } else if (abs(state.imu.pitch) >= 5.0f || abs(state.imu.roll) >= 5.0f) {
-    newStatus = IMU_TILT;
+  } else if (effectiveG >= 0.15f) {
+    newStatus = IMU_ACTIVE;
   }
 
-  if (state.imu.dotOffsetX != targetX || state.imu.dotOffsetY != targetY || state.imu.status != newStatus) {
+  if (state.imu.dotOffsetX != targetX || state.imu.dotOffsetY != targetY ||
+      state.imu.status != newStatus || abs(state.imu.accelG - effectiveG) > 0.01f) {
     state.imu.dotOffsetX = targetX;
     state.imu.dotOffsetY = targetY;
+    state.imu.accelG = effectiveG;
     state.imu.status = newStatus;
     if (state.currentTab == TAB_SENSOR) {
       state.markDirty(DIRTY_MAIN);
@@ -222,8 +226,8 @@ void AppController::sendStmSerial(RobotState& state) {
 
 void AppController::processSerial(RobotState& state) {
   static const uint8_t HEADER = 0xFF;
-  // TODO(引き継ぎ): IMUデータ (ok, pitch, roll, accelG) のUART受信処理はSTM32側の通信資料待ちのため未実装。
-  // 仕様確定後に dataSize を拡張し、受信バイトを state.imu へ反映すること（現状は初期値 LEVEL / 0.0° / 1.00G 固定）。
+  // TODO(引き継ぎ): IMU加速度データ (ok, accelX, accelY, accelG) のUART受信処理はSTM32側の通信資料待ちのため未実装。
+  // 仕様確定後に dataSize を拡張し、受信バイトを state.imu へ反映すること（現状は初期値 IDLE / 0.00G 固定）。
   static const uint8_t dataSize = 21;
   static bool headerReceived = false;
   static uint8_t index = 0;
@@ -305,7 +309,7 @@ void AppController::processSerial(RobotState& state) {
           media->setBuzzerType((playType)buzzer);
         }
 
-        // TODO(引き継ぎ): STM32側の通信仕様確定後、ここで state.imu (ok, pitch, roll, accelG) を更新し
+        // TODO(引き継ぎ): STM32側の通信仕様確定後、ここで state.imu (ok, accelX, accelY, accelG) を更新し
         // 変化時に state.markDirty(DIRTY_HEADER | DIRTY_MAIN) を呼ぶ。
       }
     }
