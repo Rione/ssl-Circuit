@@ -4599,6 +4599,196 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Driver_FET:FAN3111C"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "FAN3111C"
+				(at 2.54 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at 16.51 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/fan3111c-d.pdf"
+				(at 29.21 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "High Speed Low Side MOSFET Gate Driver with CMOS inverting and non-inverting inputs, 4.5-18 V, 1.0 A, SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "MOSFET gate driver"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23?5*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FAN3111C_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "FAN3111C_1_1"
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "IN+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "~{IN-}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "IXYA60N65A5\nVCES 650V / ICM 260A\nfor <=5kHz, VGE=12V drive"
 		(exclude_from_sim no)
@@ -5538,16 +5728,6 @@
 			(type default)
 		)
 		(uuid "48bb7746-7418-4c51-93fb-a122b74814f0")
-	)
-	(wire
-		(pts
-			(xy 255.27 96.52) (xy 259.08 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "494c57d6-d9d4-4264-80cf-645c4639b301")
 	)
 	(wire
 		(pts
@@ -10785,7 +10965,7 @@
 	)
 	(hierarchical_label "DISCHARGE"
 		(shape input)
-		(at 255.27 96.52 180)
+		(at 205.74 96.52 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11422,7 +11602,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/onsemi/HGT1S10N120BNST/1057729"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=IXYA60N65A5"
 			(at 336.55 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -11433,7 +11613,7 @@
 				)
 			)
 		)
-		(property "Description" "HGT1S10N120BNST"
+		(property "Description" "IXYA60N65A5"
 			(at 336.55 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -13313,7 +13493,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IPD50R3K0CEAUMA1"
+		(property "Value" "IPD60R600P7SAUMA1"
 			(at 270.51 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13335,7 +13515,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/infineon-technologies/IPD50R3K0CEAUMA1/5822235"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/infineon-technologies/IPD60R600P7SAUMA1/7428134"
 			(at 264.16 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13346,7 +13526,7 @@
 				)
 			)
 		)
-		(property "Description" "IPD50R3K0CEAUMA1"
+		(property "Description" "IPD60R600P7SAUMA1"
 			(at 264.16 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -16947,7 +17127,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/onsemi/HGT1S10N120BNST/1057729"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=IXYA60N65A5"
 			(at 336.55 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -16958,7 +17138,7 @@
 				)
 			)
 		)
-		(property "Description" "HGT1S10N120BNST"
+		(property "Description" "IXYA60N65A5"
 			(at 336.55 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -17480,7 +17660,7 @@
 				)
 			)
 		)
-		(property "Value" "34.8k"
+		(property "Value" "10k→20k→34.8k"
 			(at 154.94 87.376 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17501,7 +17681,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/stackpole-electronics-inc/RMCF0603FG40K2/6053780"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-0734K8L"
 			(at 153.67 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -17512,7 +17692,7 @@
 				)
 			)
 		)
-		(property "Description" "RMCF0603FG40K2"
+		(property "Description" "段階試験 10k(84V) RC0603FR-0710KL → 20k(169V) RC0603FR-0720KL → 34.8k(296V) RC0603FR-0734K8L"
 			(at 153.67 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -17700,7 +17880,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-071K15L/726850"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-0710KL/729827"
 			(at 330.2 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -17711,7 +17891,7 @@
 				)
 			)
 		)
-		(property "Description" "RC0603FR-071K15L"
+		(property "Description" "RC0603FR-0710KL"
 			(at 330.2 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -17905,7 +18085,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-071K15L/726850"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-0710KL/729827"
 			(at 330.2 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -17916,7 +18096,7 @@
 				)
 			)
 		)
-		(property "Description" "RC0603FR-071K15L"
+		(property "Description" "RC0603FR-0710KL"
 			(at 330.2 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -19353,7 +19533,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-071K15L/726850"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-0710KL/729827"
 			(at 243.84 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -19364,7 +19544,7 @@
 				)
 			)
 		)
-		(property "Description" "RC0603FR-071K15L"
+		(property "Description" "RC0603FR-0710KL"
 			(at 243.84 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -19422,4 +19602,1376 @@
 		(uuid "97c02a2d-2151-4b09-af5e-1f30ea27345f")
 	)
 
+	(symbol
+		(lib_id "Driver_FET:FAN3111C")
+		(at 233.68 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "70320c21-1b86-44d8-b441-1e90038fd7f1")
+		(property "Reference" "U11"
+			(at 236.22 86.868 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UCC27517ADBVR"
+			(at 236.22 89.408 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 233.68 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc27517a.pdf"
+			(at 233.68 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "UCC27517ADBVR（在庫がなければUCC27517ADBVT）。記号はピン配置が同じFAN3111Cを流用"
+			(at 233.68 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "10cb26ec-2955-4835-bec6-da8451b2f228")
+		)
+		(pin "2"
+			(uuid "33749e5f-673a-4c19-8726-b2847cd59e2c")
+		)
+		(pin "3"
+			(uuid "0022e382-043c-4475-a57e-fb4b9084b45c")
+		)
+		(pin "4"
+			(uuid "ccf05a41-530d-4325-b0fc-81930f336883")
+		)
+		(pin "5"
+			(uuid "cd5a60ce-7099-4912-ada6-5df418f26ca7")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "U11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 205.74 96.52) (xy 223.52 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "012f6b9e-3166-4fec-8287-47c8983ae831")
+	)
+	(junction
+		(at 210.82 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4cc0b03b-f166-4773-b2e2-b4ab42fa9016")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 210.82 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "517b8da9-7997-41c0-b32e-2e4b5363e0db")
+		(property "Reference" "R56"
+			(at 212.344 98.298 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 212.344 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-074K7L"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RC0603FR-074K7L"
+			(at 210.82 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2e00631a-6da4-4ea3-9eb9-9dbe5901cde9")
+		)
+		(pin "2"
+			(uuid "f7ffe3b6-e2b5-4e5a-9b67-c83bdbfda909")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "R56")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2ca7190a-5458-4fa1-abf6-6fdd3a84b605")
+		(property "Reference" "#PWR0901"
+			(at 210.82 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "572c730f-f1da-4d9f-85c5-fc8334884715")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0901")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 99.06) (xy 220.98 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea70e298-9caa-4442-8fc5-872fb3b98cbb")
+	)
+	(wire
+		(pts
+			(xy 220.98 99.06) (xy 220.98 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5df74c2-ec6f-4f02-b418-d40279dc1cb3")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c176cb8a-827f-44b0-a21a-b8a9a81226c8")
+		(property "Reference" "#PWR0902"
+			(at 220.98 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 220.98 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1fe1e96b-8703-47dc-b9be-b242ca97314a")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0902")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 91.44) (xy 233.68 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30c408c2-c187-4de9-a715-b0c0fb9084a4")
+	)
+	(wire
+		(pts
+			(xy 208.28 83.82) (xy 233.68 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6642ac82-07cc-44ae-a1e8-9b57a166b5f9")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 208.28 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e501ace6-d273-489b-8c39-8378cdb1ad02")
+		(property "Reference" "#PWR0903"
+			(at 208.28 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V"
+			(at 208.28 80.264 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 208.28 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 208.28 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bd578f38-1a19-409d-8302-a9b676768b2f")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 213.36 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "397ea259-7f8f-46bf-b81a-b568f3eb519f")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 213.36 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "50aad66d-7e92-4fdc-9cef-9d57ea4cbf7b")
+		(property "Reference" "C57"
+			(at 211.836 85.598 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1uF/50V"
+			(at 211.836 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 213.36 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=GRM188R61H105KAALD"
+			(at 213.36 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GRM188R61H105KAALD"
+			(at 213.36 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63d9e7c6-db2d-44a8-a5aa-a46220afcaee")
+		)
+		(pin "2"
+			(uuid "169e9790-875e-4ade-9a26-c52d54b21e68")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "C57")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 213.36 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9a2e18cd-fd91-4986-8171-46c9e98b8371")
+		(property "Reference" "#PWR0904"
+			(at 213.36 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 213.36 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 213.36 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 213.36 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e06b280b-5def-4031-bd9c-5a28638bc657")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0904")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 228.6 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "149a3f1f-018d-4673-b90f-b1a424b72529")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 228.6 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ba47bd38-05da-4d4a-a613-168c05815e24")
+		(property "Reference" "C56"
+			(at 227.076 85.598 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF/50V"
+			(at 227.076 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 228.6 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/murata-electronics/GRM188R72A104KA35D/702549"
+			(at 228.6 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GRM188R72A104KA35D"
+			(at 228.6 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c856403-a74c-4e2c-aed0-fead3f2210af")
+		)
+		(pin "2"
+			(uuid "7bf82383-ee11-4b34-a50a-eac5e2fe2b25")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "C56")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 228.6 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b1109f83-ca9a-456d-8f0f-42133eda50ef")
+		(property "Reference" "#PWR0905"
+			(at 228.6 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 228.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea18f65e-ef38-46d1-ab50-6cbcd2c9661d")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0905")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 233.68 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b526b26a-4315-40b5-8869-c463349d9f39")
+		(property "Reference" "#PWR0906"
+			(at 233.68 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 233.68 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 233.68 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 233.68 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9906fedd-bcf8-4672-ab55-78c3b55c480f")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0906")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 243.84 96.52) (xy 247.65 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ba2b910-618d-4115-9c31-aaec4b21ea67")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 250.19 96.52 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c1f0009-a287-4b18-bd08-0588375a6a9c")
+		(property "Reference" "R54"
+			(at 250.19 92.456 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 250.19 94.488 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 250.19 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-07100RL"
+			(at 250.19 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RC0603FR-07100RL"
+			(at 250.19 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "771b587f-96ba-4e3e-b510-ff88343ee4ba")
+		)
+		(pin "2"
+			(uuid "87e5dadf-7457-4a5c-bc68-981a9f56bb19")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "R54")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 252.73 96.52) (xy 259.08 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b5ac803-21cd-44f8-87a4-c90aeb4b6658")
+	)
+	(junction
+		(at 255.27 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a95ad1b8-1f92-4d45-9df6-338c1d22f46a")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 255.27 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "36a347a6-fdec-42e1-8ac3-97639b2a4098")
+		(property "Reference" "R55"
+			(at 253.746 98.298 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 253.746 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 255.27 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-0710KL/729827"
+			(at 255.27 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RC0603FR-0710KL"
+			(at 255.27 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bab5fd88-7975-4e76-8402-51a06f137c0b")
+		)
+		(pin "2"
+			(uuid "cbc202cb-dd04-4dc7-9fab-a2e631459f1d")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "R55")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 255.27 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5d552a81-addf-40b9-82ec-cb089c14bd5f")
+		(property "Reference" "#PWR0907"
+			(at 255.27 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 255.27 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 255.27 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 255.27 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f4bd0dfc-3dc2-4579-ae4f-7b424b860c71")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0907")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "U11：Q4のゲートドライバ。PA15（DISCHARGE）を受けてQ4を12Vで駆動する\nR56：リセット中（PA15の内部プルアップ）もQ4をOFFに保つ\nR55：ドライバの出力が浮いてもQ4をOFFに保つ\nU11の記号は、ピン配置が同じFAN3111Cを流用（実装はUCC27517A）"
+		(exclude_from_sim no)
+		(at 200.66 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "33f3a2f7-cc5c-4412-973b-761f5b0283b1")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 266.7 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa585096-9331-4362-8e9e-74cf5ed008f6")
+		(property "Reference" "C58"
+			(at 265.176 144.018 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF/50V"
+			(at 265.176 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 266.7 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/murata-electronics/GRM188R72A104KA35D/702549"
+			(at 266.7 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "GRM188R72A104KA35D"
+			(at 266.7 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1e99bca6-8233-44a9-be20-29c75f113954")
+		)
+		(pin "2"
+			(uuid "99a61a80-e453-4daa-88a3-0845dfd869c2")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "C58")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 266.7 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38154351-d54b-4544-8461-9e91f02da494")
+		(property "Reference" "#PWR0908"
+			(at 266.7 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V"
+			(at 266.7 138.684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 266.7 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 266.7 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87933651-d419-45c2-b389-89861fda72e7")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0908")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 266.7 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "de56a907-39e4-4f50-9b51-6bf75b15e398")
+		(property "Reference" "#PWR0909"
+			(at 266.7 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 266.7 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 266.7 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 266.7 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cd22e438-3ffd-4606-a83c-6b75eeab05f5")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca/a55bac2c-0983-42ce-9d17-5e08fcd2bf34"
+					(reference "#PWR0909")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

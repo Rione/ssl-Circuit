@@ -11922,7 +11922,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/murata-electronics/GCM1885C1H332FA16D/10231654"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/murata-electronics/GRM188R72A104KA35D/702549"
 			(at 214.63 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -11933,7 +11933,7 @@
 				)
 			)
 		)
-		(property "Description" "GCM1885C1H332FA16D"
+		(property "Description" "GRM188R72A104KA35D"
 			(at 214.63 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -20468,7 +20468,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/murata-electronics/GRM188R61E475KE11D/3900465"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/murata-electronics/GRM188R71E474KA12D/702555"
 			(at 220.98 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -20479,7 +20479,7 @@
 				)
 			)
 		)
-		(property "Description" "GRM188R61E475KE11D"
+		(property "Description" "GRM188R71E474KA12D"
 			(at 220.98 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -22495,4 +22495,199 @@
 		)
 	)
 	(embedded_fonts no)
+	(junction
+		(at 60.96 34.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d0c1f3bc-2374-4676-bdee-e8699fd3f44e")
+	)
+	(wire
+		(pts
+			(xy 60.96 34.29) (xy 60.96 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ac3c8aa-5b3b-46ef-98e0-32a9a30ab737")
+	)
+	(symbol
+		(lib_id "Diode:SMAJ28A")
+		(at 60.96 41.91 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "40c4a41e-8765-43f8-81bc-ccc9def625f9")
+		(property "Reference" "D13"
+			(at 58.674 40.64 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SMAJ26A"
+			(at 58.674 43.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 60.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/littelfuse-inc/SMAJ26A/762290"
+			(at 60.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMAJ26A（Bourns品も可）"
+			(at 60.96 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8448aced-e2aa-4632-bf2b-ff408c1cd3e5")
+		)
+		(pin "2"
+			(uuid "994e4be5-1107-4f6b-9225-0feb758d3c67")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca"
+					(reference "D13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 60.96 45.72) (xy 60.96 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4c678e9-e719-4a8d-ad93-a0541aa6606c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 60.96 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1985384-e23c-4377-8a32-04aa2e4310c0")
+		(property "Reference" "#PWR0951"
+			(at 60.96 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 60.96 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 60.96 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27aa7b18-e70c-420e-8828-de8d6d94d9c9")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca"
+					(reference "#PWR0951")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "D13：+BATTのサージ保護"
+		(exclude_from_sim no)
+		(at 17.78 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "555c1066-47c0-4840-8450-dc7bd82697d1")
+	)
 )
