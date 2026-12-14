@@ -4961,7 +4961,7 @@
 		)
 		(uuid "fa901109-d248-4d6d-a291-ddec9b99018c")
 	)
-	(text "296V（R36=34.8k時）"
+	(text "295V（R26=R36=34.8k、R40=1.15k時）"
 		(exclude_from_sim no)
 		(at 326.644 68.072 0)
 		(effects
@@ -11822,7 +11822,7 @@
 				)
 			)
 		)
-		(property "Value" "18.2k"
+		(property "Value" "15.8k"
 			(at 154.686 80.518 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11843,7 +11843,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/stackpole-electronics-inc/RMCF0603FT18K2/1761004"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-0715K8L"
 			(at 153.67 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -11854,7 +11854,7 @@
 				)
 			)
 		)
-		(property "Description" "RMCF0603FT18K2"
+		(property "Description" "RC0603FR-0715K8L（RDCM = 0.45 × RVTRANS = 15.66k）"
 			(at 153.67 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -13057,7 +13057,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 97.536 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13079,7 +13079,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-0710KL/729827"
 			(at 102.87 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -13090,7 +13090,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RC0603FR-0710KL（DONE のプルアップ。LT3751 の DONE は絶対最大 ±1mA）"
 			(at 102.87 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -13651,7 +13651,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "4.7k"
 			(at 89.916 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13673,7 +13673,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-074K7L"
 			(at 95.25 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -13684,7 +13684,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "RC0603FR-074K7L（D8 の電流制限。DONE の電流を R38 と合わせて約0.63mA にする）"
 			(at 95.25 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -15818,7 +15818,7 @@
 				)
 			)
 		)
-		(property "Value" "40.2k"
+		(property "Value" "34.8k"
 			(at 139.954 71.374 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15839,7 +15839,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/stackpole-electronics-inc/RMCF0603FG40K2/6053780"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-0734K8L"
 			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -15850,7 +15850,7 @@
 				)
 			)
 		)
-		(property "Description" "RMCF0603FG40K2"
+		(property "Description" "RC0603FR-0734K8L（RVTRANS。R36（RVOUT）と同じ値にする）"
 			(at 135.89 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -17577,7 +17577,7 @@
 				)
 			)
 		)
-		(property "Value" "1.15k"
+		(property "Value" "4.7k→2.0k→1.15k"
 			(at 142.24 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17598,7 +17598,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-071K15L/726850"
+		(property "Datasheet" "https://www.digikey.jp/ja/products/result?keywords=RC0603FR-071K15L"
 			(at 138.43 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -17609,7 +17609,7 @@
 				)
 			)
 		)
-		(property "Description" "RC0603FR-071K15L"
+		(property "Description" "段階試験 4.7k(71V) RC0603FR-074K7L → 2.0k(169V) RC0603FR-072KL → 1.15k(295V) RC0603FR-071K15L"
 			(at 138.43 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -17656,7 +17656,7 @@
 				)
 			)
 		)
-		(property "Value" "10k→20k→34.8k"
+		(property "Value" "34.8k"
 			(at 154.94 87.376 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17688,7 +17688,7 @@
 				)
 			)
 		)
-		(property "Description" "段階試験 10k(84V) RC0603FR-0710KL → 20k(169V) RC0603FR-0720KL → 34.8k(296V) RC0603FR-0734K8L"
+		(property "Description" "RC0603FR-0734K8L（RVOUT。R26（RVTRANS）と同じ値にする。電圧は R40 で変える）"
 			(at 153.67 85.09 0)
 			(hide yes)
 			(show_name no)

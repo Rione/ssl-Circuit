@@ -2,3 +2,7 @@
 (rule "D9 NC - D9 anode"
 	(constraint clearance (min 0.5mm))
 	(condition "(A.NetName == 'unconnected-(D9-NC-Pad1)' && B.NetName == 'Net-(D9-A)') || (B.NetName == 'unconnected-(D9-NC-Pad1)' && A.NetName == 'Net-(D9-A)')"))
+(rule "HV_外層ベタ_1.25mm"
+	(layer outer)
+	(constraint clearance (min 1.25mm))
+	(condition "A.hasNetclass('HV') && B.Type == 'Zone' && !B.hasNetclass('HV')"))
