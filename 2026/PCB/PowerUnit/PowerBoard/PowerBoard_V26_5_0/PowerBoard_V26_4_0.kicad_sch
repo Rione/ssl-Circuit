@@ -6428,10 +6428,6 @@
 		(uuid "5b53993b-6db0-4c60-ba14-54dafdc0e1c5")
 	)
 	(no_connect
-		(at 107.95 157.48)
-		(uuid "5bcae4ea-6d8f-4299-bb16-049836d438df")
-	)
-	(no_connect
 		(at 119.38 55.88)
 		(uuid "625b3677-acc0-4e5a-b25f-67abd7ed7e32")
 	)
@@ -22236,6 +22232,16 @@
 				(justify left)
 			)
 		)
+		(pin "~{FAULT}" output
+			(at 385.445 196.85 0)
+			(uuid "6463c447-0ae9-46e0-b1d2-fea0bbb6cc1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "~{DONE}" output
 			(at 385.445 194.31 0)
 			(uuid "3f6ad478-7644-475e-bd9a-7c84b4ce323f")
@@ -22689,5 +22695,234 @@
 			(justify left bottom)
 		)
 		(uuid "555c1066-47c0-4840-8450-dc7bd82697d1")
+	)
+	(wire
+		(pts
+			(xy 96.52 157.48) (xy 107.95 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68bc3916-41e6-4c8a-a198-358f384cb3f1")
+	)
+	(label "LT_~{FAULT}"
+		(at 96.52 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1fdb6f0c-c40a-4a45-855e-3244e6725fb6")
+	)
+	(wire
+		(pts
+			(xy 385.445 196.85) (xy 397.51 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c817266d-be1b-49eb-9821-c73717927b64")
+	)
+	(label "LT_~{FAULT}"
+		(at 397.51 196.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e11d033a-8aac-456b-ae4b-fd1c6093f317")
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 400.05 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b7d61223-7007-4cc7-a7a3-aac171fc3ed6")
+		(property "Reference" "#PWR0971"
+			(at 400.05 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 400.05 199.644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 400.05 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 400.05 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 400.05 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c126e80c-19e2-42d3-87a4-08b17af04c53")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca"
+					(reference "#PWR0971")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 400.05 205.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "edff96d2-f139-4d1f-9cdf-eef8c1b6b10c")
+		(property "Reference" "R57"
+			(at 401.574 204.978 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 401.574 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 400.05 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.jp/ja/products/detail/yageo/RC0603FR-0710KL/729827"
+			(at 400.05 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RC0603FR-0710KL"
+			(at 400.05 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a9776c3e-d572-4e9a-8a4d-d6c58fdc68ef")
+		)
+		(pin "2"
+			(uuid "84faa4d4-80f7-41e2-8ea6-7a479f11bbbb")
+		)
+		(instances
+			(project "PowerBoard_V26_4_0"
+				(path "/8c63cf69-5ffc-4db2-9a00-dda132db51ca"
+					(reference "R57")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 400.05 208.28) (xy 400.05 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b451342-512a-43c5-90c8-9eee8ba4517a")
+	)
+	(label "LT_~{FAULT}"
+		(at 400.05 210.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "18ee4a1e-8b94-45c4-85db-16a455c92faa")
+	)
+	(text "R57：~{FAULT}のプルアップ\nPB5でDONEと区別して読む"
+		(exclude_from_sim no)
+		(at 386.08 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bea24084-ef0e-4cf8-9f6f-328008419980")
 	)
 )

@@ -4854,7 +4854,7 @@
 		)
 		(uuid "6f759314-b24d-44cf-a652-9c445e41867e")
 	)
-	(text "Vrrm:591V\nIave:0.44A"
+	(text "Vrrm:548V（296V時）\nIave:0.44A"
 		(exclude_from_sim no)
 		(at 206.502 69.85 0)
 		(effects
@@ -4924,7 +4924,7 @@
 		)
 		(uuid "c4b10ef6-c57b-4baa-b936-f6686ac6dc67")
 	)
-	(text "Vds:59.2V\nIave:2.7A"
+	(text "Vds:54.8V（296V時）\nIave:2.7A"
 		(exclude_from_sim no)
 		(at 168.402 98.298 0)
 		(effects
@@ -4961,7 +4961,7 @@
 		)
 		(uuid "fa901109-d248-4d6d-a291-ddec9b99018c")
 	)
-	(text "341V"
+	(text "296V（R36=34.8k時）"
 		(exclude_from_sim no)
 		(at 326.644 68.072 0)
 		(effects
@@ -5240,10 +5240,6 @@
 	(no_connect
 		(at 356.87 104.14)
 		(uuid "5391044b-ecb1-4ca1-ae30-85873d90c262")
-	)
-	(no_connect
-		(at 114.3 100.33)
-		(uuid "62a5e088-31f5-41e2-9cca-0d17f760d813")
 	)
 	(no_connect
 		(at 326.39 104.14)
@@ -20973,5 +20969,26 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 114.3 100.33) (xy 105.41 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcbafbca-6051-41b6-973a-cc9fc64bd729")
+	)
+	(hierarchical_label "~{FAULT}"
+		(shape output)
+		(at 105.41 100.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "715f9d69-df5d-425b-b347-01ab4122c8c4")
 	)
 )
