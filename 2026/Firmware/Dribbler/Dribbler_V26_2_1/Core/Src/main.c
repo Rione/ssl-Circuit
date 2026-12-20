@@ -103,13 +103,6 @@ int main(void)
   MX_ADC2_Init();
   /* USER CODE BEGIN 2 */
 
-  {
-    const uint8_t start_message[] = "START\r\n";
-    HAL_UART_Transmit(&huart2, (uint8_t *)start_message,
-                      sizeof(start_message) - 1, HAL_MAX_DELAY);
-  }
-
-
   /* USER CODE END 2 */
 
   /* Infinite loop */

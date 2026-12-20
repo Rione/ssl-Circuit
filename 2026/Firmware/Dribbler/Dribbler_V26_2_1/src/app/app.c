@@ -45,7 +45,6 @@ static void UpdateAdc2Inputs(void) {
 
 // センサ確認中は起動時キャリブレーションとモーター駆動を停止する
 void Setup() {
-  printf("Dribbler Setup Start\n");
 
   // F303K8T6ではLEDをGPIO出力として使用する
   DigitalOut_Init(&LED1, LED1_GPIO_Port, LED1_Pin);
@@ -70,7 +69,6 @@ void Setup() {
   if (HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED) != HAL_OK) {
     Error_Handler();
   }
-  printf("ADC2 PA4/PA6 start\n");
 
   DigitalOut_Write(&LED3, 1);  // ADCの初期化確認
 
@@ -84,7 +82,6 @@ void Setup() {
     UpdateAdc2Inputs();
     HAL_Delay(1);
   }
-  printf("Motor Base Current Set Complete\n");
 
   // キャリブレーション完了後は1秒待ってからセンサ判定を開始する。
   HAL_Delay(1000);
@@ -101,7 +98,6 @@ void Setup() {
   // キャリブレーション完了後、USER_LED4へHIGHを出力
   DigitalOut_Write(&LED4, 1);
 
-  printf("Dribbler Setup Complete\n");
   HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO0_MSG_PENDING);
 }
 
@@ -110,9 +106,35 @@ void MainApp() {
   static int16_t prev_by_photo = -1;
   static int16_t prev_by_current = -1;
   static int16_t prev_captured = -1;
-  uint32_t last_debug_ms = 0;
-  uint32_t last_loop_debug_ms = 0;
+  uint32_t user_sw_pressed_ms = 0;
+  uint32_t debug_led_ms = 0;
+  bool debug_mode = false;
+  bool debug_toggle_done = false;
+  bool debug_led_state = false;
   while (1) {
+    // USER_SW(PB3)を3秒連続押下するとデバッグモードを切り替える。
+    // スイッチはアクティブLow（押下時RESET）として扱う。
+    if (HAL_GPIO_ReadPin(USER_SW_GPIO_Port, USER_SW_Pin) == GPIO_PIN_RESET) {
+      if (user_sw_pressed_ms == 0) {
+        user_sw_pressed_ms = HAL_GetTick();
+      }
+      if (!debug_toggle_done &&
+          HAL_GetTick() - user_sw_pressed_ms >= 3000) {
+        debug_mode = !debug_mode;
+        debug_toggle_done = true;
+        debug_led_state = false;
+        debug_led_ms = HAL_GetTick();
+      }
+    } else {
+      user_sw_pressed_ms = 0;
+      debug_toggle_done = false;
+    }
+
+    if (debug_mode && HAL_GetTick() - debug_led_ms >= 250) {
+      debug_led_state = !debug_led_state;
+      debug_led_ms = HAL_GetTick();
+    }
+
     UpdateAdc2Inputs();
     // BS_LEDは常時点灯させる
     DigitalOut_Write(&BS_LED, 1);
@@ -123,25 +145,11 @@ void MainApp() {
     uint8_t by_current = Dribbler_IsBallCapturedByCurrent();
     uint8_t captured = Dribbler_IsBallCaptured();
 
-    // UART1へBS_INの値を10回/秒で出力する。
-    if (HAL_GetTick() - last_debug_ms >= 100) {
-      printf("current_filtered=%u photo_adc=%u adc2_state=%lu adc2_error=0x%08lX\r\n",
-             Motor_GetFilteredCurrent(), adc_val[BALL_SENSOR_IDX],
-             (unsigned long)HAL_ADC_GetState(&hadc2),
-             (unsigned long)HAL_ADC_GetError(&hadc2));
-      last_debug_ms = HAL_GetTick();
-    }
-
-    if (HAL_GetTick() - last_loop_debug_ms >= 1000) {
-      printf("MAIN_LOOP\r\n");
-      last_loop_debug_ms = HAL_GetTick();
-    }
-
-    // CANから速度指令を受けている間はCANを優先する。
-    // 指令0のときだけ、遮光で逆転するローカル動作を使う。
+    // CAN指令は通常モード・デバッグモード共通で有効。
+    // 遮光によるテスト運転はデバッグモード中だけ有効にする。
     if (can_motor_level > 0) {
       Motor_Drive(can_motor_level);
-    } else if (by_photo) {
+    } else if (debug_mode && by_photo) {
       Motor_DriveReverse(MAX_SPEED_LEVEL);
     } else {
       Motor_Free();
@@ -172,9 +180,17 @@ void MainApp() {
       prev_captured = captured;
     }
 
-    DigitalOut_Write(&LED1, Dribbler_IsBallCapturedByPhoto());
-    DigitalOut_Write(&LED2, Dribbler_IsBallCapturedByCurrent());
-    DigitalOut_Write(&LED3, Dribbler_IsBallCaptured());
+    if (debug_mode) {
+      DigitalOut_Write(&LED1, debug_led_state);
+      DigitalOut_Write(&LED2, debug_led_state);
+      DigitalOut_Write(&LED3, debug_led_state);
+      DigitalOut_Write(&LED4, debug_led_state);
+    } else {
+      DigitalOut_Write(&LED1, Dribbler_IsBallCapturedByPhoto());
+      DigitalOut_Write(&LED2, Dribbler_IsBallCapturedByCurrent());
+      DigitalOut_Write(&LED3, Dribbler_IsBallCaptured());
+      DigitalOut_Write(&LED4, 1);
+    }
   }
 }
 

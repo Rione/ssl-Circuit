@@ -48,13 +48,11 @@ bool Dribbler_SetPhotoThreshold(uint16_t photo_val) {
   } else {
     photo_th /= BASE_PHOTO_MEASURE_NUM;
     photo_baseline = (uint16_t)photo_th;
-    // 通常時約300・遮光時約30を想定し、通常値の約3分の1を閾値にする。
-    photo_th = photo_baseline / 3;
+    // 通常値の約半分を閾値にする。
+    photo_th = photo_baseline / 2;
 
     return true;
   }
-
-  printf("Photo threshold calibration: %lu / %d\r\n", photo_th, BASE_PHOTO_MEASURE_NUM);
 
   count++;
   return false;
