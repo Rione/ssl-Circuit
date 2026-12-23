@@ -93,6 +93,13 @@ static inline float BLDC_PIDControl(PIDController* pid, float error, float dt) {
   return output;
 }
 
+// エンコーダー値をそのまま機械角度 [rad] (0〜2π) に直す。ローパスフィルタと Sin/Cos の表 (1度単位) を通さない
+static inline float BLDC_RawMechTheta(uint16_t encoder_val) {
+  uint16_t clamped_encoder_val = Constrain(encoder_val, svc.min_encoder_val, svc.max_encoder_val);
+  float encoder_range = (float)(svc.max_encoder_val - svc.min_encoder_val);
+  return ((float)(clamped_encoder_val - svc.min_encoder_val) / encoder_range) * TWO_PI;
+}
+
 static inline void BLDC_SetEncoder(uint16_t* encoder_val) {
   svc.encoder_offset_theta = 0;  // オフセット計測前は0で初期化
   svc.max_encoder_val = 0;
@@ -116,12 +123,15 @@ static inline void BLDC_SetEncoder(uint16_t* encoder_val) {
     HAL_Delay(200);
     BLDC_OpenLoopDrive(0.4, 0);
     HAL_Delay(100);
-    for (uint16_t i = 0; i < 200; i++) {
-      BLDC_GetEncoder(*encoder_val);
-      theta_sum += svc.mech_theta;
+    // BLDC_GetEncoder は使わない: 低速用のローパスフィルタに1つ前の極の角度が残っていて、
+    // 平均するとオフセットが同じ向きに電気角で約10〜20度ずれる (正転と逆転の力の差になる)。
+    // 0と2πの境目をまたいでも崩れないように、最初の値からの差で平均する
+    const float theta_base = BLDC_RawMechTheta(*encoder_val);
+    for (uint16_t j = 0; j < 200; j++) {
+      theta_sum += GapRadians(BLDC_RawMechTheta(*encoder_val), theta_base);
       HAL_Delay(1);
     }
-    offset_sum += theta_sum * 0.005f;
+    offset_sum += theta_base + theta_sum * 0.005f;
 
     phase = 0;
     for (uint16_t i = 0; i < (TWO_PI * 10); i++) {
