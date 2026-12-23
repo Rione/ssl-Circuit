@@ -145,6 +145,12 @@ C_DEFS =  \
 -DUSE_HAL_DRIVER \
 -DSTM32G431xx
 
+# 車輪を浮かせた試験の機能 (src/diag)。ふだんは入れない
+ifeq ($(DIAG), 1)
+C_DEFS += -DWHEEL_DIAG=1
+BUILD_DIR = build/diag
+endif
+
 
 # AS includes
 AS_INCLUDES = 
@@ -158,6 +164,7 @@ C_INCLUDES =  \
 -IDrivers/CMSIS/Include \
 -Isrc/app \
 -Isrc/bldc \
+-Isrc/diag \
 -Isrc/stspin32g4 \
 -I../../CommonLib-C/digitalinout \
 -I../../CommonLib-C/filter \
@@ -228,7 +235,7 @@ $(BUILD_DIR)/%.bin: $(BUILD_DIR)/%.elf | $(BUILD_DIR)
 	$(BIN) $< $@	
 	
 $(BUILD_DIR):
-	mkdir $@		
+	mkdir -p $@		
 
 #######################################
 # clean up

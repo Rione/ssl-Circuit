@@ -1,5 +1,18 @@
 #include "bldc.h"
 
+#include "diag.h"
+
+#if WHEEL_DIAG
+// 試験では進角とその上限を RAM の値にする (初めの値はふだんと同じ)
+static float diag_k_adv = K_ADV;
+static float diag_adv_limit = 1.5f;
+#define K_ADV_NOW diag_k_adv
+#define ADV_LIMIT_NOW diag_adv_limit
+#else
+#define K_ADV_NOW K_ADV
+#define ADV_LIMIT_NOW 1.5
+#endif
+
 static SensoredVectorControl svc;
 
 static PwmOut u_pwm;
@@ -12,13 +25,14 @@ static Timer accel_dt_timer;
 
 static Timer wheel_rock_timer;
 
+static float x_filt = 1.0f, y_filt = 0.0f;  // 低速用のローパスフィルタの中身
+
 static inline void BLDC_GetEncoder(uint16_t encoder_val) {
   uint16_t clamped_encoder_val = Constrain(encoder_val, svc.min_encoder_val, svc.max_encoder_val);
   float encoder_range = (float)(svc.max_encoder_val - svc.min_encoder_val);
   float theta = ((float)(clamped_encoder_val - svc.min_encoder_val) / encoder_range) * TWO_PI;
 
   // ローパスフィルタ
-  static float x_filt = 1.0f, y_filt = 0.0f;
   float enc_lpf = Constrain((50 - Abs(svc.angular_speed)) * 0.02, 0, 0.9);  // フィルタ強度
 
   if (Abs(svc.angular_speed) <= 20) {
@@ -248,7 +262,7 @@ void BLDC_SensoredVectorControlDrive(uint16_t encoder_value, float supply_volt) 
 
   // 電気角度を計算
   svc.elec_theta = svc.mech_theta * POLE_PAIRS;                       // 電気角度 = 機械角度 * 極対数 + 位相合わせオフセット
-  svc.elec_theta += Constrain(svc.angular_speed * K_ADV, -1.5, 1.5);  // 進角を加算(これがあると高速回転時に安定する)
+  svc.elec_theta += Constrain(svc.angular_speed * K_ADV_NOW, -ADV_LIMIT_NOW, ADV_LIMIT_NOW);  // 進角を加算(これがあると高速回転時に安定する)
   svc.elec_theta = NormalizeRadians(svc.elec_theta);
 
   if (svc.amp_volt != MAX_AMP_VOLT) {
@@ -333,3 +347,91 @@ float BLDC_GetMechTheta(void) { return svc.mech_theta; }
 float BLDC_GetElecTheta(void) { return svc.elec_theta; }
 float BLDC_GetAmpVolt(void) { return svc.amp_volt; }
 uint32_t BLDC_GetId(void) { return svc.id; }
+
+#if WHEEL_DIAG
+uint32_t BLDC_DiagGetMax(void) { return svc.max_encoder_val; }
+uint32_t BLDC_DiagGetMin(void) { return svc.min_encoder_val; }
+float BLDC_DiagGetOffset(void) { return svc.encoder_offset_theta; }
+float BLDC_DiagRawTheta(uint16_t encoder_val) { return BLDC_RawMechTheta(encoder_val); }
+
+void BLDC_DiagSet(float offset, uint32_t enc_max, uint32_t enc_min, float k_adv, float adv_limit) {
+  svc.max_encoder_val = (uint16_t)enc_max;
+  svc.min_encoder_val = (uint16_t)enc_min;
+  svc.encoder_offset_theta = offset;
+  diag_k_adv = k_adv;
+  diag_adv_limit = adv_limit;
+}
+
+// 較正を 1 回し、同じ止まり方から「直す前の式」と「直した式」のオフセットを両方出す。フラッシュには書かず、終わったら元の値に戻す。
+// 位相・振幅・待ち時間・ループの回数は直す前の BLDC_SetEncoder と同じ。dir と pre_poles だけを足した
+void BLDC_DiagCalib(uint16_t* encoder_val) {
+  const uint16_t keep_max = svc.max_encoder_val, keep_min = svc.min_encoder_val;
+  const float keep_offset = svc.encoder_offset_theta;
+  const float dir = diag.dir;
+
+  // 電源を入れた直後と同じ状態から始める
+  svc.encoder_offset_theta = 0;
+  svc.angular_speed = 0;
+  x_filt = 1.0f;
+  y_filt = 0.0f;
+
+  // 始めの極をずらす
+  for (int32_t n = 0; n < (int32_t)(diag.pre_poles * TWO_PI * 10); n++) {
+    BLDC_OpenLoopDrive(0.15, dir * n * 0.1f);
+    HAL_Delay(1);
+    if (Diag_CalibShouldStop()) goto end;
+  }
+
+  svc.max_encoder_val = 0;
+  svc.min_encoder_val = MAX_ADC_VAL;
+  float phase = 0;
+  for (uint16_t i = 0; i < 3000; i++) {
+    phase += 0.2;
+    if (svc.max_encoder_val < *encoder_val) svc.max_encoder_val = *encoder_val;
+    if (svc.min_encoder_val > *encoder_val) svc.min_encoder_val = *encoder_val;
+    BLDC_OpenLoopDrive(0.15, dir * phase);
+    HAL_Delay(1);
+    if (Diag_CalibShouldStop()) goto end;
+  }
+  diag.cal_max = svc.max_encoder_val;
+  diag.cal_min = svc.min_encoder_val;
+
+  float old_sum = 0, raw_sum = 0;
+  for (uint8_t i = 0; i < POLE_PAIRS; i++) {
+    float theta_sum = 0, gap_sum = 0;
+    BLDC_OpenLoopDrive(0.2, 0);
+    HAL_Delay(200);
+    BLDC_OpenLoopDrive(0.4, 0);
+    HAL_Delay(100);
+    const float theta_base = BLDC_RawMechTheta(*encoder_val);
+    for (uint16_t j = 0; j < 200; j++) {
+      const uint16_t e = *encoder_val;
+      BLDC_GetEncoder(e);
+      theta_sum += svc.mech_theta;
+      gap_sum += GapRadians(BLDC_RawMechTheta(e), theta_base);
+      HAL_Delay(1);
+      if (Diag_CalibShouldStop()) goto end;
+    }
+    diag.cal_old_pole[i] = theta_sum * 0.005f;
+    diag.cal_raw_pole[i] = theta_base + gap_sum * 0.005f;
+    old_sum += theta_sum * 0.005f;
+    raw_sum += theta_base + gap_sum * 0.005f;
+
+    phase = 0;
+    for (uint16_t j = 0; j < (TWO_PI * 10); j++) {
+      phase += 0.1;
+      BLDC_OpenLoopDrive(0.15, dir * phase);
+      HAL_Delay(1);
+      if (Diag_CalibShouldStop()) goto end;
+    }
+  }
+  diag.cal_old = old_sum / POLE_PAIRS;
+  diag.cal_raw = raw_sum / POLE_PAIRS;
+
+end:
+  BLDC_OpenLoopDrive(0, 0);
+  svc.max_encoder_val = keep_max;
+  svc.min_encoder_val = keep_min;
+  svc.encoder_offset_theta = keep_offset;
+}
+#endif

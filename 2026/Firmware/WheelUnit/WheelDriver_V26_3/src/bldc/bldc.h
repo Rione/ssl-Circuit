@@ -77,4 +77,13 @@ float BLDC_GetElecTheta(void);
 float BLDC_GetAmpVolt(void);
 uint32_t BLDC_GetId(void);
 
+#if WHEEL_DIAG
+uint32_t BLDC_DiagGetMax(void);
+uint32_t BLDC_DiagGetMin(void);
+float BLDC_DiagGetOffset(void);
+float BLDC_DiagRawTheta(uint16_t encoder_val);
+void BLDC_DiagSet(float offset, uint32_t enc_max, uint32_t enc_min, float k_adv, float adv_limit);
+void BLDC_DiagCalib(uint16_t* encoder_val);
+#endif
+
 #endif  // BLDC_H_

@@ -1,4 +1,5 @@
 #include "app.h"
+#include "diag.h"
 
 #define ADC2VOLT 0.0008058608059f
 
@@ -144,6 +145,9 @@ void Setup() {
 
   DigitalOut_Write(&led3, 1);
   BLDC_Init(false, 0, &adc_val[0]);
+#if WHEEL_DIAG
+  Diag_Init();
+#endif
 
   Serial_Init(&uart2, &huart2, 512);
 
@@ -235,6 +239,13 @@ void MainApp() {
     bool driver_ready = UpdateGateDriver();
     SendSerial();
     RecvSerial();
+#if WHEEL_DIAG
+    const bool supply_ok = supply_volt > SUPPLY_VOLTAGE_MIN_LIMIT && supply_volt < SUPPLY_VOLTAGE_MAX_LIMIT;
+    const bool mainboard_cmd = (mode == 1 && target_angular_speed != 0) || (mode == 2 && target_voltage != 0);
+    float diag_volt = 0;
+    const bool diag_drive = Diag_Update((uint16_t*)&adc_val[0], supply_volt, temprature, driver_ready && supply_ok && !is_voltage_out_of_range,
+                                        driver_ready && STSPIN32G4_IsFault(), mainboard_cmd, &diag_volt);
+#endif
 
     // 過熱保護: 継続的な負荷で基板/モーター温度がTEMP_LIMITを超えたら駆動を停止し、
     // TEMP_LIMIT - TEMP_RESET_HYSTERESIS まで冷えたら自動復帰する(ヒステリシス)。
@@ -274,6 +285,11 @@ void MainApp() {
       DigitalOut_Write(&led2, 1);
     } else {
       DigitalOut_Write(&led2, 0);
+#if WHEEL_DIAG
+      if (diag_drive) {
+        BLDC_VoltageControl(diag_volt);
+      } else
+#endif
       if (mode == 0) {
         BLDC_Stop();
       } else if (mode == 1) {
