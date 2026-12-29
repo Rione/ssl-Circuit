@@ -6,6 +6,8 @@
 #include <string.h>
 
 #include "spi.h"
+#include "wheel_table_cal.h"
+#include "wheel_voltage.h"
 
 volatile uint16_t adc_val[1];
 
@@ -169,6 +171,7 @@ static void Robot_RockResetSpi(void) {
 
 void Robot_Initialize(Robot* self) {
   printf("Robot Initialize Start\n");
+  WheelVoltage_SetSavedTable(WheelTableCal_Load());
   DigitalOut_Init(&self->led0, LED0_GPIO_Port, LED0_Pin);
   DigitalOut_Init(&self->led1, LED1_GPIO_Port, LED1_Pin);
   DigitalOut_Init(&self->led2, LED2_GPIO_Port, LED2_Pin);

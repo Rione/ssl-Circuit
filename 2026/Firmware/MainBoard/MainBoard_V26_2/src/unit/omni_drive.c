@@ -7,6 +7,8 @@
 #include "lat_cap.h"
 #include "volt_tune.h"
 #include "wheel_voltage.h"
+
+#define WHEEL_GEN2_FRAMES 5  // 較正の世代を替えるのに要る、続けて同じ値のフレームの数
 // BugFixブランチの OmniDrive_ComputeInverseKinematics (ik_vx/vy/omega) は、狙いが同じ
 // (車輪速度→機体速度の最小二乗疑似逆行列) だったため、下の fk/force_alloc に一本化した
 
@@ -73,6 +75,9 @@ void OmniDrive_Init(OmniDrive* self, Serial* serials) {
     self->vel_wheel_angular[i] = 0.0f;
     self->target_wheel_angular[i] = 0.0f;
     self->wheel_status[i] = 0;
+    self->wheel_gen2[i] = false;
+    self->wheel_gen2_count[i] = 0;
+    WheelVoltage_SetWheelGen2(i, false);
     self->wheel_frame_count[i] = 0;
     self->wheel_rx_restart_count[i] = 0;
     self->wheel_last_frame_tick[i] = 0;
@@ -491,7 +496,15 @@ void OmniDrive_Recv(OmniDrive* self) {
         if (recv_byte == 0xAA) {
           self->emg = recv_data[i][0] & 0x01;
           self->ready = (recv_data[i][0] >> 1) & 0x01;
-          self->wheel_status[i] = recv_data[i][0];
+          self->wheel_status[i] = recv_data[i][0] & (uint8_t)~WHEEL_STATUS_GEN2;
+          const bool gen2 = (recv_data[i][0] & WHEEL_STATUS_GEN2) != 0;
+          if (gen2 == self->wheel_gen2[i]) {
+            self->wheel_gen2_count[i] = 0;
+          } else if (++self->wheel_gen2_count[i] >= WHEEL_GEN2_FRAMES) {
+            self->wheel_gen2[i] = gen2;
+            self->wheel_gen2_count[i] = 0;
+            WheelVoltage_SetWheelGen2(i, gen2);
+          }
           self->wheel_frame_count[i]++;
           self->wheel_last_frame_tick[i] = HAL_GetTick();
           self->wheel_rx_stalled[i] = false;

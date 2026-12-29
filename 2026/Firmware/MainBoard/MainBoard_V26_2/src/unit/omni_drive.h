@@ -24,8 +24,12 @@ typedef struct {
   float target_wheel_angular[4];  // 直近に送信した目標車輪角速度 [rad/s] (クランプ前)
   uint8_t emg;
   uint8_t ready;
-  // WheelUnitから受信した状態バイト (bit0: mode≠0, bit1: 電源電圧範囲外, bit2: 過熱)
+  // WheelUnitから受信した状態バイト (bit0: mode≠0, bit1: 電源電圧範囲外, bit2: 過熱)。較正の世代の bit は除く
   uint8_t wheel_status[4];
+  // WheelUnit の較正の世代 (状態バイトの WHEEL_STATUS_GEN2)。同じ値が WHEEL_GEN2_FRAMES 回続いたら替える
+  // (状態バイトにはチェックサムが無いので、1 フレームの化けで電圧の表を替えない)
+  bool wheel_gen2[4];
+  uint8_t wheel_gen2_count[4];
   uint16_t wheel_frame_count[4];  // 正常に受信したフレーム数 (通信確認用、ラップアラウンドあり)
   // 受信を再開した回数 (app.c の HAL_UART_ErrorCallback と、OmniDrive_Recv の受信監視の合計)
   uint16_t wheel_rx_restart_count[4];
