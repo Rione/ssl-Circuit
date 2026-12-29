@@ -33,8 +33,8 @@ void Diag_Init(void) {
   diag.flash_min = BLDC_DiagGetMin();
   diag.flash_offset = BLDC_DiagGetOffset();
   diag.flash_id = BLDC_GetId();
-  diag.k_adv = K_ADV;
-  diag.adv_limit = 1.5f;
+  diag.k_adv = BLDC_DefaultKAdv();
+  diag.adv_limit = BLDC_DefaultAdvLimit();
   diag.offset = diag.flash_offset;
   diag.enc_max = diag.flash_max;
   diag.enc_min = diag.flash_min;
@@ -43,13 +43,14 @@ void Diag_Init(void) {
   diag.magic = DIAG_MAGIC;
 }
 
-// 試験を終え、ふだんのファームの値 (フラッシュの較正・K_ADV) に戻す
+// 試験を終え、ふだんのファームの値 (フラッシュの較正と、世代で決まる進角・読みの飛びの扱い) に戻す
 static void Diag_Finish(uint32_t state, uint32_t reason) {
   BLDC_Stop();
   // 過熱・電源電圧の異常で止めた枝は BLDC_SensoredVectorControlDrive を呼ばず、PWM が最後の値のまま残って
   // モーターに直流が流れ続ける。ここで 3 相を同じ電圧に戻す
   BLDC_OpenLoopDrive(0, 0);
-  BLDC_DiagSet(diag.flash_offset, diag.flash_max, diag.flash_min, K_ADV, 1.5f);
+  BLDC_DiagSet(diag.flash_offset, diag.flash_max, diag.flash_min, BLDC_DefaultKAdv(), BLDC_DefaultAdvLimit());
+  BLDC_ApplyDefaults();
   diag.reason = reason;
   diag.state = state;
   diag.done_seq = diag.cmd_seq;

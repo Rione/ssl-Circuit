@@ -2,16 +2,11 @@
 
 #include "diag.h"
 
-#if WHEEL_DIAG
-// 試験では進角とその上限を RAM の値にする (初めの値はふだんと同じ)
-static float diag_k_adv = K_ADV;
-static float diag_adv_limit = 1.5f;
-#define K_ADV_NOW diag_k_adv
-#define ADV_LIMIT_NOW diag_adv_limit
-#else
-#define K_ADV_NOW K_ADV
-#define ADV_LIMIT_NOW 1.5
-#endif
+// 今使っている進角のゲインと上限。ふだんはフラッシュの較正の世代で決まる値で、試験 (diag.c) が変える
+static float k_adv_now = K_ADV;
+static float adv_limit_now = ADV_LIMIT;
+static float flash_offset_theta;  // フラッシュの較正のオフセット
+static bool calib_gen2 = false;   // フラッシュの較正が世代 2 か (BLDC_Init が読む)
 
 static SensoredVectorControl svc;
 
@@ -27,10 +22,48 @@ static Timer wheel_rock_timer;
 
 static float x_filt = 1.0f, y_filt = 0.0f;  // 低速用のローパスフィルタの中身
 
+static bool reject_jump = false;
+static bool jump_has_prev = false;
+static bool jump_holding = false;
+static float jump_theta;  // 直前に使った角度 (オフセットを引く前)
+static Timer jump_dt_timer;
+static Timer jump_hold_timer;
+
+// 角度の読みの飛びを捨てる。エンコーダはアナログの電圧なので、1 回転の境目 (最大 → 0) を途中の値で
+// 読むことがある。そのまま使うと速さが数百 rad/s 飛び、進角が逆を向いて車輪が失速する
+static float BLDC_RejectJump(float theta) {
+  const float dt = jump_has_prev ? Timer_Read(&jump_dt_timer) : 0.0f;
+  Timer_Reset(&jump_dt_timer);
+  if (!jump_has_prev || dt > 0.002f) {  // 始めと、制御が止まっていた後
+    jump_has_prev = true;
+    jump_holding = false;
+    jump_theta = theta;
+    return theta;
+  }
+  const float expect = NormalizeRadians(jump_theta + svc.angular_speed * dt);
+  if (Abs(GapRadians(theta, expect)) <= ANGLE_JUMP_LIMIT) {
+    jump_holding = false;
+    jump_theta = theta;
+    return theta;
+  }
+  if (!jump_holding) {
+    jump_holding = true;
+    Timer_Reset(&jump_hold_timer);
+  } else if (Timer_ReadUs(&jump_hold_timer) > ANGLE_JUMP_HOLD_US) {
+    jump_holding = false;
+    jump_theta = theta;
+    return theta;
+  }
+  jump_theta = expect;
+  return expect;
+}
+
 static inline void BLDC_GetEncoder(uint16_t encoder_val) {
   uint16_t clamped_encoder_val = Constrain(encoder_val, svc.min_encoder_val, svc.max_encoder_val);
   float encoder_range = (float)(svc.max_encoder_val - svc.min_encoder_val);
   float theta = ((float)(clamped_encoder_val - svc.min_encoder_val) / encoder_range) * TWO_PI;
+
+  if (reject_jump) theta = BLDC_RejectJump(theta);
 
   // ローパスフィルタ
   float enc_lpf = Constrain((50 - Abs(svc.angular_speed)) * 0.02, 0, 0.9);  // フィルタ強度
@@ -182,6 +215,8 @@ void BLDC_Init(bool do_set_encoder, uint32_t id, uint16_t* encoder_val) {
   Timer_Init(&speed_dt_timer);
   Timer_Init(&accel_dt_timer);  // フラッシュから読み込み
   Timer_Init(&wheel_rock_timer);
+  Timer_Init(&jump_dt_timer);
+  Timer_Init(&jump_hold_timer);
 
   // フラッシュに書き込み
   if (do_set_encoder) {
@@ -191,7 +226,9 @@ void BLDC_Init(bool do_set_encoder, uint32_t id, uint16_t* encoder_val) {
     printf("(From Flash)id: %u\n", read_data.id);
     svc.id = read_data.id;
     BLDC_SetEncoder(encoder_val);
-    BLDCFlashData write_data = {svc.max_encoder_val, svc.min_encoder_val, (float)svc.encoder_offset_theta, (id == 0) ? svc.id : id};
+    // この BLDC_SetEncoder は直した式なので、世代 2 と書く
+    BLDCFlashData write_data = {svc.max_encoder_val, svc.min_encoder_val, (float)svc.encoder_offset_theta, (id == 0) ? svc.id : id,
+                                BLDC_CALIB_GEN2};
     if (Flash_WriteData(FLASH_USER_START_ADDR, &write_data, sizeof(write_data)) != HAL_OK) {
       printf("Flash write error\n");
     }
@@ -209,7 +246,11 @@ void BLDC_Init(bool do_set_encoder, uint32_t id, uint16_t* encoder_val) {
   svc.max_encoder_val = (uint16_t)read_data.max_encoder_val;
   svc.min_encoder_val = (uint16_t)read_data.min_encoder_val;
   svc.encoder_offset_theta = read_data.encoder_offset_theta;
+  flash_offset_theta = read_data.encoder_offset_theta;
   svc.id = read_data.id;
+  calib_gen2 = read_data.calib_gen == BLDC_CALIB_GEN2;
+  printf("(From Flash)calib_gen: %s\n", calib_gen2 ? "2" : "none");
+  BLDC_ApplyDefaults();  // 世代に合うふだんの値にする
 
   // PIDコントローラ
   // 角速度制御
@@ -262,7 +303,7 @@ void BLDC_SensoredVectorControlDrive(uint16_t encoder_value, float supply_volt) 
 
   // 電気角度を計算
   svc.elec_theta = svc.mech_theta * POLE_PAIRS;                       // 電気角度 = 機械角度 * 極対数 + 位相合わせオフセット
-  svc.elec_theta += Constrain(svc.angular_speed * K_ADV_NOW, -ADV_LIMIT_NOW, ADV_LIMIT_NOW);  // 進角を加算(これがあると高速回転時に安定する)
+  svc.elec_theta += Constrain(svc.angular_speed * k_adv_now, -adv_limit_now, adv_limit_now);  // 進角を加算(これがあると高速回転時に安定する)
   svc.elec_theta = NormalizeRadians(svc.elec_theta);
 
   if (svc.amp_volt != MAX_AMP_VOLT) {
@@ -348,6 +389,18 @@ float BLDC_GetElecTheta(void) { return svc.elec_theta; }
 float BLDC_GetAmpVolt(void) { return svc.amp_volt; }
 uint32_t BLDC_GetId(void) { return svc.id; }
 
+bool BLDC_IsCalibGen2(void) { return calib_gen2; }
+float BLDC_DefaultKAdv(void) { return calib_gen2 ? K_ADV_GEN2 : K_ADV; }
+float BLDC_DefaultAdvLimit(void) { return calib_gen2 ? ADV_LIMIT_GEN2 : ADV_LIMIT; }
+
+void BLDC_ApplyDefaults(void) {
+  svc.encoder_offset_theta = flash_offset_theta;
+  k_adv_now = BLDC_DefaultKAdv();
+  adv_limit_now = BLDC_DefaultAdvLimit();
+  reject_jump = calib_gen2;
+  jump_has_prev = false;
+}
+
 #if WHEEL_DIAG
 uint32_t BLDC_DiagGetMax(void) { return svc.max_encoder_val; }
 uint32_t BLDC_DiagGetMin(void) { return svc.min_encoder_val; }
@@ -358,8 +411,9 @@ void BLDC_DiagSet(float offset, uint32_t enc_max, uint32_t enc_min, float k_adv,
   svc.max_encoder_val = (uint16_t)enc_max;
   svc.min_encoder_val = (uint16_t)enc_min;
   svc.encoder_offset_theta = offset;
-  diag_k_adv = k_adv;
-  diag_adv_limit = adv_limit;
+  k_adv_now = k_adv;
+  adv_limit_now = adv_limit;
+  reject_jump = false;  // 試験は、読みの飛びを捨てずに測る
 }
 
 // 較正を 1 回し、同じ止まり方から「直す前の式」と「直した式」のオフセットを両方出す。フラッシュには書かず、終わったら元の値に戻す。

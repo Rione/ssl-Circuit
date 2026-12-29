@@ -3,6 +3,14 @@
 
 #define ADC2VOLT 0.0008058608059f
 
+// 較正用のビルド (make CALIB=1 [MOTOR_ID=n])。ふだんのビルドでは 0 (較正しない)
+#ifndef WHEEL_CALIB
+#define WHEEL_CALIB 0
+#endif
+#ifndef WHEEL_CALIB_ID
+#define WHEEL_CALIB_ID 0
+#endif
+
 DigitalOut led1;
 DigitalOut led2;
 DigitalOut led3;
@@ -112,7 +120,8 @@ static void SendSerial() {
     float send_angular_speed = LPF_Update(&send_angular_speed_lpf, BLDC_GetAngularSpeed());
 
     data[0] = HEADER;
-    data[1] = (is_overheated << 2) | (is_voltage_out_of_range << 1) | (mode != 0);
+    // bit3 は較正の世代 (BLDC_STATUS_GEN2)。MainBoard が、この車輪の電圧の表を選ぶ
+    data[1] = (uint8_t)((BLDC_IsCalibGen2() ? BLDC_STATUS_GEN2 : 0u) | (is_overheated << 2) | (is_voltage_out_of_range << 1) | (mode != 0));
     data[2] = ((int16_t)(send_angular_speed * 100) >> 8) & 0xFF;
     data[3] = (int16_t)(send_angular_speed * 100) & 0xFF;
     data[4] = FOOTER;
@@ -144,7 +153,8 @@ void Setup() {
   HAL_Delay(10);
 
   DigitalOut_Write(&led3, 1);
-  BLDC_Init(false, 0, &adc_val[0]);
+  // make CALIB=1 のときだけ、起動のたびにエンコーダーを較正して保存する (Makefile)
+  BLDC_Init(WHEEL_CALIB != 0, WHEEL_CALIB_ID, &adc_val[0]);
 #if WHEEL_DIAG
   Diag_Init();
 #endif

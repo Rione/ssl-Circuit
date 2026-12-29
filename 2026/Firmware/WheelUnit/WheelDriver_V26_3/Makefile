@@ -151,6 +151,18 @@ C_DEFS += -DWHEEL_DIAG=1
 BUILD_DIR = build/diag
 endif
 
+# エンコーダーの較正用 (make CALIB=1 [MOTOR_ID=1〜4])。起動するたびに車輪を回して較正し、フラッシュ (ページ 63) に
+# 保存する (較正の世代 2 と書く)。MOTOR_ID を省くと、保存済みのモーター ID を保つ。車輪を浮かせて書くこと。
+# 較正が済んだら、ふだんのファームウェアに書き戻す (残すと、電源を入れるたびに車輪が回る)
+ifeq ($(CALIB), 1)
+C_DEFS += -DWHEEL_CALIB=1 -DWHEEL_CALIB_ID=$(or $(MOTOR_ID),0)
+BUILD_DIR = build/calib
+# MOTOR_ID を変えたら必ず作り直す (前の ID のまま書かないため)
+$(BUILD_DIR)/app.o: FORCE_CALIB
+FORCE_CALIB:
+.PHONY: FORCE_CALIB
+endif
+
 
 # AS includes
 AS_INCLUDES = 
