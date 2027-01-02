@@ -1,0 +1,1168 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T15:13:47+0900",
+    "kicad_version": "9.0.6",
+    "schematic_parity": [
+        {
+            "description": "重複したフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 186.0,
+                        "y": 87.5
+                    },
+                    "uuid": "9d7ab9fd-8e20-494b-a7ca-f210980ae4b9"
+                },
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 87.5
+                    },
+                    "uuid": "73aef2e5-8042-4d25-9eb2-0420064db939"
+                }
+            ],
+            "severity": "warning",
+            "type": "duplicate_footprints"
+        },
+        {
+            "description": "重複したフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 146.5
+                    },
+                    "uuid": "be38bcd4-ca0f-40f3-8a9f-e07e653778f8"
+                },
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 87.5
+                    },
+                    "uuid": "73aef2e5-8042-4d25-9eb2-0420064db939"
+                }
+            ],
+            "severity": "warning",
+            "type": "duplicate_footprints"
+        },
+        {
+            "description": "重複したフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 186.0,
+                        "y": 146.5
+                    },
+                    "uuid": "f75791fb-a462-4793-9ada-f4e372d56ac0"
+                },
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 87.5
+                    },
+                    "uuid": "73aef2e5-8042-4d25-9eb2-0420064db939"
+                }
+            ],
+            "severity": "warning",
+            "type": "duplicate_footprints"
+        },
+        {
+            "description": "重複したフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 221.682,
+                        "y": 96.934
+                    },
+                    "uuid": "28f098ad-4782-47fe-a59c-03411ef2f8bf"
+                },
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 87.5
+                    },
+                    "uuid": "73aef2e5-8042-4d25-9eb2-0420064db939"
+                }
+            ],
+            "severity": "warning",
+            "type": "duplicate_footprints"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:PinHeader_1x04_P2.54mm_Vertical_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J1",
+                    "pos": {
+                        "x": 192.98,
+                        "y": 147.48
+                    },
+                    "uuid": "66390f05-0ef3-441c-8b09-44193d0b6575"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:PinHeader_1x04_P2.54mm_Vertical_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J2",
+                    "pos": {
+                        "x": 192.98,
+                        "y": 86.52
+                    },
+                    "uuid": "f74d56a9-fac1-4983-9d74-fd37b9f541b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:Molex_SPOX_5268-03A_1x03_P2.50mm_Horizontal_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J3",
+                    "pos": {
+                        "x": 190.164,
+                        "y": 99.26
+                    },
+                    "uuid": "e2a07521-1f25-4acf-94db-b5d94a521794"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:PinHeader_1x04_P2.54mm_Vertical_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J4",
+                    "pos": {
+                        "x": 259.02,
+                        "y": 147.48
+                    },
+                    "uuid": "629cb121-39f5-4beb-bbd3-c3d23ef4c24a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:PinHeader_1x04_P2.54mm_Vertical_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J5",
+                    "pos": {
+                        "x": 259.02,
+                        "y": 86.52
+                    },
+                    "uuid": "eac88727-76c0-4b27-9105-c55ec7c5f593"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:PinHeader_1x03_P2.54mm_Vertical_UD はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J8",
+                    "pos": {
+                        "x": 241.24,
+                        "y": 86.52
+                    },
+                    "uuid": "15cd6eb7-288d-4579-af75-018d64b1f958"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:Molex_SPOX_5268-03A_1x03_P2.50mm_Horizontal_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J9",
+                    "pos": {
+                        "x": 190.164,
+                        "y": 129.74
+                    },
+                    "uuid": "bbf24925-ba3f-42c9-8689-e2926900331f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:PinHeader_1x03_P2.54mm_Vertical_UD はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J10",
+                    "pos": {
+                        "x": 210.76,
+                        "y": 86.52
+                    },
+                    "uuid": "466a5473-7172-455d-81a9-8209883efd73"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:Molex_SPOX_5268-03A_1x03_P2.50mm_Horizontal_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J15",
+                    "pos": {
+                        "x": 261.836,
+                        "y": 134.74
+                    },
+                    "uuid": "773c5fa3-5b90-484c-8176-96fbf83d6879"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:Molex_SPOX_5268-03A_1x03_P2.50mm_Horizontal_ud はシンボルのフットプリント フィルター ( Connector*:*_1x??_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント J18",
+                    "pos": {
+                        "x": 261.836,
+                        "y": 104.26
+                    },
+                    "uuid": "2089446c-c0cb-45ed-83af-af5df2befb97"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "値 ( R5 ) はシンボル値 ( 50K ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント R5",
+                    "pos": {
+                        "x": 207.3375,
+                        "y": 148.45
+                    },
+                    "uuid": "365e71dd-130f-4395-879b-72dce0c07d4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:IND_SRR6038-180Y はシンボルのフットプリント フィルター ( Choke_* *Coil* Inductor_* L_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント L1",
+                    "pos": {
+                        "x": 226.0,
+                        "y": 112.936
+                    },
+                    "uuid": "7809b1b3-9dde-44d8-9557-cc1500162fc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "値 ( R27 ) はシンボル値 ( 22k ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント R27",
+                    "pos": {
+                        "x": 207.886,
+                        "y": 112.6525
+                    },
+                    "uuid": "d3ef86cf-58e8-4a76-a033-11e8fa23912d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:SW_SKRPACE010_ud はシンボルのフットプリント フィルター ( SW*MEC*5G* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント SW1",
+                    "pos": {
+                        "x": 207.331,
+                        "y": 92.235
+                    },
+                    "uuid": "a0b409b9-1562-418e-83d9-193999ec7de5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:IND_SRR6038-180Y はシンボルのフットプリント フィルター ( Choke_* *Coil* Inductor_* L_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント L2",
+                    "pos": {
+                        "x": 226.0,
+                        "y": 133.51
+                    },
+                    "uuid": "57f71df6-40ed-4c3f-a6d7-ef2226f076a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "値 ( R50 ) はシンボル値 ( 22k ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント R50",
+                    "pos": {
+                        "x": 208.002,
+                        "y": 135.8875
+                    },
+                    "uuid": "3a95033e-0a64-4c2a-bce4-1585bd587886"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:SW_SKRPACE010_ud はシンボルのフットプリント フィルター ( SW*MEC*5G* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント SW2",
+                    "pos": {
+                        "x": 207.331,
+                        "y": 141.765
+                    },
+                    "uuid": "a4c77579-2111-4211-abda-0c85645017b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:IND_SRR6038-180Y はシンボルのフットプリント フィルター ( Choke_* *Coil* Inductor_* L_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント L3",
+                    "pos": {
+                        "x": 226.0,
+                        "y": 121.064
+                    },
+                    "uuid": "93f19670-e2a3-4b7b-bd42-0cb427e21fb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "値 ( R85 ) はシンボル値 ( 22k ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント R85",
+                    "pos": {
+                        "x": 244.05,
+                        "y": 121.35
+                    },
+                    "uuid": "765f9cf8-263b-4426-aaf2-b5b1c03aa301"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:SW_SKRPACE010_ud はシンボルのフットプリント フィルター ( SW*MEC*5G* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント SW3",
+                    "pos": {
+                        "x": 244.669,
+                        "y": 141.765
+                    },
+                    "uuid": "cab728d5-2372-4926-a26f-cc36f5b2efe8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "見つからないフットプリント C120 (10u)",
+            "items": [],
+            "severity": "warning",
+            "type": "missing_footprint"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:IND_SRR6038-180Y はシンボルのフットプリント フィルター ( Choke_* *Coil* Inductor_* L_* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント L4",
+                    "pos": {
+                        "x": 226.0,
+                        "y": 100.49
+                    },
+                    "uuid": "18449a07-7461-4158-8261-dc529d378588"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "値 ( R120 ) はシンボル値 ( 22k ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント R120",
+                    "pos": {
+                        "x": 242.118,
+                        "y": 97.95
+                    },
+                    "uuid": "8d61754c-845b-4f6b-ac88-02b7796ab669"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "WheelUnit_LIB_FTP:SW_SKRPACE010_ud はシンボルのフットプリント フィルター ( SW*MEC*5G* ) と一致しません。",
+            "items": [
+                {
+                    "description": "フットプリント SW4",
+                    "pos": {
+                        "x": 244.669,
+                        "y": 92.235
+                    },
+                    "uuid": "9bb37015-f2f3-4a37-85a5-8b3728dd9cf3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "余計なフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 87.5
+                    },
+                    "uuid": "73aef2e5-8042-4d25-9eb2-0420064db939"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "余計なフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 186.0,
+                        "y": 87.5
+                    },
+                    "uuid": "9d7ab9fd-8e20-494b-a7ca-f210980ae4b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "余計なフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 266.0,
+                        "y": 146.5
+                    },
+                    "uuid": "be38bcd4-ca0f-40f3-8a9f-e07e653778f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "余計なフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 186.0,
+                        "y": 146.5
+                    },
+                    "uuid": "f75791fb-a462-4793-9ada-f4e372d56ac0"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "余計なフットプリント",
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 221.682,
+                        "y": 96.934
+                    },
+                    "uuid": "28f098ad-4782-47fe-a59c-03411ef2f8bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        }
+    ],
+    "source": "WheelDriver_V26_4_1.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [+1V65] ( F.Cu 上、長さ: 0.0389 mm )",
+                    "pos": {
+                        "x": 220.41,
+                        "y": 105.6475
+                    },
+                    "uuid": "e708f20f-a91c-4fd2-b3c9-46f4b3d8117a"
+                },
+                {
+                    "description": "配線 [+1V65] ( F.Cu 上、長さ: 1.4496 mm )",
+                    "pos": {
+                        "x": 214.2,
+                        "y": 121.8075
+                    },
+                    "uuid": "5c0f0e6d-70d3-40fd-951a-d9b34d77efd4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [+1V65] ( B.Cu 上、長さ: 1.2722 mm )",
+                    "pos": {
+                        "x": 229.9,
+                        "y": 129.577819
+                    },
+                    "uuid": "22e506d7-3267-4a9d-a0f3-7b0af8226f09"
+                },
+                {
+                    "description": "配線 [+1V65] ( F.Cu 上、長さ: 0.9775 mm )",
+                    "pos": {
+                        "x": 220.5295,
+                        "y": 125.9225
+                    },
+                    "uuid": "53dfff73-9b48-4bc6-9772-4f456f56d8df"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [+1V65] ( In1.Cu 上、長さ: 5.3790 mm )",
+                    "pos": {
+                        "x": 231.75,
+                        "y": 107.044107
+                    },
+                    "uuid": "574440ff-cbff-401b-b7a9-86492ec375c1"
+                },
+                {
+                    "description": "配線 [+1V65] ( B.Cu 上、長さ: 1.3986 mm )",
+                    "pos": {
+                        "x": 221.1,
+                        "y": 102.9
+                    },
+                    "uuid": "5f3689ef-4c72-4dfb-92bc-1b853b39daa3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND1] ( F.Cu 上、長さ: 1.9500 mm )",
+                    "pos": {
+                        "x": 230.027024,
+                        "y": 110.672976
+                    },
+                    "uuid": "bdd6d802-eba1-4057-b7e7-717c47509d5a"
+                },
+                {
+                    "description": "配線 [shuntGND1] ( F.Cu 上、長さ: 2.0180 mm )",
+                    "pos": {
+                        "x": 221.543502,
+                        "y": 100.643502
+                    },
+                    "uuid": "bb080d07-2696-4315-a891-dbc47b4a978a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND1] ( B.Cu 上、長さ: 1.6540 mm )",
+                    "pos": {
+                        "x": 230.027024,
+                        "y": 114.277024
+                    },
+                    "uuid": "01926326-27a9-4012-8294-db59d8dce970"
+                },
+                {
+                    "description": "配線 [shuntGND1] ( In2.Cu 上、長さ: 0.9667 mm )",
+                    "pos": {
+                        "x": 220.55,
+                        "y": 123.0
+                    },
+                    "uuid": "05fdf078-eb1c-4482-8fe6-964dd08e6016"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND1] ( F.Cu 上、長さ: 0.0354 mm )",
+                    "pos": {
+                        "x": 230.475,
+                        "y": 130.0
+                    },
+                    "uuid": "3945e84c-4137-427a-9738-8d5234660091"
+                },
+                {
+                    "description": "配線 [shuntGND1] ( F.Cu 上、長さ: 0.1783 mm )",
+                    "pos": {
+                        "x": 221.55,
+                        "y": 125.145
+                    },
+                    "uuid": "1b0ac926-b65d-4e73-b848-47176181f9d6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND2] ( In2.Cu 上、長さ: 4.3841 mm )",
+                    "pos": {
+                        "x": 207.7,
+                        "y": 122.4
+                    },
+                    "uuid": "839c4315-8272-4d65-a223-76bf5a9a9e76"
+                },
+                {
+                    "description": "配線 [shuntGND2] ( B.Cu 上、長さ: 0.6500 mm )",
+                    "pos": {
+                        "x": 200.05,
+                        "y": 101.0
+                    },
+                    "uuid": "fb9960a7-8459-47c0-b0fa-d1fd65f8fc7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND2] ( In2.Cu 上、長さ: 0.9192 mm )",
+                    "pos": {
+                        "x": 235.05,
+                        "y": 115.65
+                    },
+                    "uuid": "95f72c39-d414-4214-bc46-9ca1bcf1f111"
+                },
+                {
+                    "description": "配線 [shuntGND2] ( F.Cu 上、長さ: 0.3843 mm )",
+                    "pos": {
+                        "x": 216.928239,
+                        "y": 120.222922
+                    },
+                    "uuid": "47c2b549-272e-401d-b128-401f0c6a5bbb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND2] ( B.Cu 上、長さ: 2.4868 mm )",
+                    "pos": {
+                        "x": 252.060889,
+                        "y": 132.25
+                    },
+                    "uuid": "bcdc5d4e-ec64-4154-b1bc-16b21f035e9b"
+                },
+                {
+                    "description": "配線 [shuntGND2] ( In2.Cu 上、長さ: 2.5456 mm )",
+                    "pos": {
+                        "x": 249.45,
+                        "y": 113.2
+                    },
+                    "uuid": "c74d4066-5bd8-4fe2-8ac1-fc6d0b525f50"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND3] ( In2.Cu 上、長さ: 2.7000 mm )",
+                    "pos": {
+                        "x": 206.85,
+                        "y": 119.5
+                    },
+                    "uuid": "fb9b21ed-f76d-48cb-9155-6c49d7fbf1ae"
+                },
+                {
+                    "description": "配線 [shuntGND3] ( B.Cu 上、長さ: 1.2580 mm )",
+                    "pos": {
+                        "x": 201.589553,
+                        "y": 110.010447
+                    },
+                    "uuid": "dbe9b1de-c22e-4194-ac86-1f2ea16b3a17"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND3] ( F.Cu 上、長さ: 0.3536 mm )",
+                    "pos": {
+                        "x": 207.95,
+                        "y": 120.334877
+                    },
+                    "uuid": "602b8e2c-43ad-423b-bf26-a45d6fb97064"
+                },
+                {
+                    "description": "配線 [shuntGND3] ( F.Cu 上、長さ: 0.5140 mm )",
+                    "pos": {
+                        "x": 243.7965,
+                        "y": 113.1325
+                    },
+                    "uuid": "2d5634dd-4c1d-43d5-ad5e-4020bb131279"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "アイテム間の接続が見つからない",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "配線 [shuntGND3] ( In2.Cu 上、長さ: 0.7500 mm )",
+                    "pos": {
+                        "x": 244.7,
+                        "y": 113.8
+                    },
+                    "uuid": "bffd05bd-51f8-47cc-bb2f-5f5bb08710f0"
+                },
+                {
+                    "description": "配線 [shuntGND3] ( B.Cu 上、長さ: 2.0959 mm )",
+                    "pos": {
+                        "x": 251.85,
+                        "y": 123.1
+                    },
+                    "uuid": "174c42c3-a9dc-45aa-8aab-262a31f3f06d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'dribbler_md' が含まれていません。",
+            "items": [
+                {
+                    "description": "フットプリント G***",
+                    "pos": {
+                        "x": 243.86435,
+                        "y": 131.554282
+                    },
+                    "uuid": "464b946b-e34b-43f4-b70d-25c4b0cd00d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'dribbler_md' が含まれていません。",
+            "items": [
+                {
+                    "description": "フットプリント G***",
+                    "pos": {
+                        "x": 240.7,
+                        "y": 124.55
+                    },
+                    "uuid": "5890622c-7b17-4e54-8830-9e5e01de0c7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "現在の構成にはフットプリント ライブラリ 'dribbler_md' が含まれていません。",
+            "items": [
+                {
+                    "description": "フットプリント G***",
+                    "pos": {
+                        "x": 231.2,
+                        "y": 132.8
+                    },
+                    "uuid": "d2bba998-f0cf-4805-9fbf-bc832ca1a261"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント NT3",
+                    "pos": {
+                        "x": 199.85,
+                        "y": 123.1
+                    },
+                    "uuid": "01534a36-1325-4a46-81c1-cf5e16f748c9"
+                },
+                {
+                    "description": "フットプリント R48",
+                    "pos": {
+                        "x": 200.219,
+                        "y": 122.588
+                    },
+                    "uuid": "bf7b440a-bff7-49c4-b10c-a9ef8ca1ae77"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント NT12",
+                    "pos": {
+                        "x": 252.1,
+                        "y": 93.6
+                    },
+                    "uuid": "1a109c68-9435-4d33-a078-98c6b2147287"
+                },
+                {
+                    "description": "フットプリント R126",
+                    "pos": {
+                        "x": 251.781,
+                        "y": 93.124
+                    },
+                    "uuid": "b16a9bd6-a86b-45cc-bfd9-d657d27e2050"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R25",
+                    "pos": {
+                        "x": 200.219,
+                        "y": 92.616
+                    },
+                    "uuid": "1abac317-2121-4b7e-8b24-9dacb1889b46"
+                },
+                {
+                    "description": "フットプリント NT1",
+                    "pos": {
+                        "x": 199.85,
+                        "y": 93.1
+                    },
+                    "uuid": "db986698-0aa5-4d96-abac-6f2da881a2a4"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R29",
+                    "pos": {
+                        "x": 200.219,
+                        "y": 101.76
+                    },
+                    "uuid": "1d5b5fbc-496c-4997-8734-dbb020b35b77"
+                },
+                {
+                    "description": "フットプリント NT5",
+                    "pos": {
+                        "x": 200.05,
+                        "y": 102.15
+                    },
+                    "uuid": "da5fe66f-2972-4caf-8837-d05ca2bfdd82"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント NT6",
+                    "pos": {
+                        "x": 199.9,
+                        "y": 111.4
+                    },
+                    "uuid": "1def1686-14f3-47c0-bd67-aa9dd28c3c63"
+                },
+                {
+                    "description": "フットプリント R33",
+                    "pos": {
+                        "x": 200.219,
+                        "y": 110.904
+                    },
+                    "uuid": "77c30ab2-51ad-46e8-87e2-4b64d0508ceb"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R52",
+                    "pos": {
+                        "x": 200.219,
+                        "y": 131.732
+                    },
+                    "uuid": "2404a2fe-f910-49b6-b613-537254d0bd4b"
+                },
+                {
+                    "description": "フットプリント NT9",
+                    "pos": {
+                        "x": 199.85,
+                        "y": 132.25
+                    },
+                    "uuid": "7aa345bf-e249-45a8-9f5b-1f2aeadb37ea"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R87",
+                    "pos": {
+                        "x": 251.781,
+                        "y": 132.24
+                    },
+                    "uuid": "2ad50bcf-e4aa-4640-8d5d-f366a3cba1c5"
+                },
+                {
+                    "description": "フットプリント NT7",
+                    "pos": {
+                        "x": 252.75,
+                        "y": 132.75
+                    },
+                    "uuid": "d20205d4-46f9-4209-af92-1d1df1ee35bd"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R122",
+                    "pos": {
+                        "x": 251.781,
+                        "y": 102.268
+                    },
+                    "uuid": "3d5d2f98-d7fb-445a-9469-c663ae90852b"
+                },
+                {
+                    "description": "フットプリント NT11",
+                    "pos": {
+                        "x": 252.1,
+                        "y": 102.8
+                    },
+                    "uuid": "d662ae11-1d97-4de8-8536-651dc781dc1f"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R118",
+                    "pos": {
+                        "x": 251.781,
+                        "y": 111.412
+                    },
+                    "uuid": "58c43fc9-9479-45d5-90b4-fd04af331f15"
+                },
+                {
+                    "description": "フットプリント NT4",
+                    "pos": {
+                        "x": 252.4,
+                        "y": 111.9
+                    },
+                    "uuid": "ea5287b7-b156-4bdf-88ed-5ba77dad54bf"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R91",
+                    "pos": {
+                        "x": 251.781,
+                        "y": 123.096
+                    },
+                    "uuid": "5afdaf88-de99-409e-b789-c7a51b9317c2"
+                },
+                {
+                    "description": "フットプリント NT8",
+                    "pos": {
+                        "x": 252.65,
+                        "y": 123.6
+                    },
+                    "uuid": "e9c28a19-68ed-4b1f-86f4-87a625591389"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント NT10",
+                    "pos": {
+                        "x": 200.05,
+                        "y": 141.35
+                    },
+                    "uuid": "81f40a55-8cff-43da-89c1-af8670e1dad1"
+                },
+                {
+                    "description": "フットプリント R56",
+                    "pos": {
+                        "x": 200.219,
+                        "y": 140.876
+                    },
+                    "uuid": "8eeab040-fc10-4ef8-8e66-6c7a98783af7"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "コートヤードのオーバーラップ",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント R83",
+                    "pos": {
+                        "x": 251.781,
+                        "y": 141.384
+                    },
+                    "uuid": "84034bd9-8c12-4036-ad5a-ad00cf972b0a"
+                },
+                {
+                    "description": "フットプリント NT2",
+                    "pos": {
+                        "x": 252.7,
+                        "y": 141.9
+                    },
+                    "uuid": "920ec2a1-f1f6-45db-be27-2d685ce0d4ed"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "フットプリント 'Symbol_HighVoltage_Triangle_6x6mm_Copper' がライブラリ'Symbol'にありません。",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "フットプリント REF**",
+                    "pos": {
+                        "x": 221.682,
+                        "y": 96.934
+                    },
+                    "uuid": "28f098ad-4782-47fe-a59c-03411ef2f8bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

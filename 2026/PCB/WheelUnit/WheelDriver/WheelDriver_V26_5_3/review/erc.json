@@ -1,0 +1,914 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T15:13:41+0900",
+    "kicad_version": "9.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53",
+            "violations": [
+                {
+                    "description": "電源入力ピンが電源出力ピンによって駆動されていない",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR02 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 1.0795,
+                                "y": 0.2921
+                            },
+                            "uuid": "bdc6d99e-ab55-4df4-a76b-f4a6ceb78f18"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "ルートシートの階層ラベル \"+24V\" を存在しない親シートに接続できません",
+                    "items": [
+                        {
+                            "description": "階層ラベル '+24V'",
+                            "pos": {
+                                "x": 0.6604,
+                                "y": 1.6383
+                            },
+                            "uuid": "00a92a6a-9822-4cdd-9b43-ec9e0d46f808"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "ルートシートの階層ラベル \"GND\" を存在しない親シートに接続できません",
+                    "items": [
+                        {
+                            "description": "階層ラベル 'GND'",
+                            "pos": {
+                                "x": 0.8636,
+                                "y": 1.6383
+                            },
+                            "uuid": "ce46e4db-f7f2-46e3-9c49-6e993368d071"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "ルートシートの階層ラベル \"GND\" を存在しない親シートに接続できません",
+                    "items": [
+                        {
+                            "description": "階層ラベル 'GND'",
+                            "pos": {
+                                "x": 0.8636,
+                                "y": 1.6764
+                            },
+                            "uuid": "8b65bc94-b460-4b39-96b8-b14c6e5df5b6"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "電源入力ピンが電源出力ピンによって駆動されていない",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR01 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.3368,
+                                "y": 0.2794
+                            },
+                            "uuid": "593df7f6-a1fa-43b3-9b8c-f88947c1dfe9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "ルートシートの階層ラベル \"GND\" を存在しない親シートに接続できません",
+                    "items": [
+                        {
+                            "description": "階層ラベル 'GND'",
+                            "pos": {
+                                "x": 2.3368,
+                                "y": 1.3843
+                            },
+                            "uuid": "2bf5f84a-00f5-485e-b9b4-17b7e0dd40d7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "ルートシートの階層ラベル \"GND\" を存在しない親シートに接続できません",
+                    "items": [
+                        {
+                            "description": "階層ラベル 'GND'",
+                            "pos": {
+                                "x": 2.8067,
+                                "y": 1.3081
+                            },
+                            "uuid": "bd396072-45b0-4e28-9908-80233e3801dd"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "シンボル 'STSPIN32G4' が、ライブラリ 'WheelUnit_LIB_SYM' のコピーと一致しません",
+                    "items": [
+                        {
+                            "description": "シンボル MCU4 [STSPIN32G4]",
+                            "pos": {
+                                "x": 0.8763,
+                                "y": 0.762
+                            },
+                            "uuid": "382f19e2-4d53-42d7-9617-d50c23db347b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "'未接続' タイプのピンが接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 非表示ピン 33 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "b9992b6e-1c60-4dc1-8c89-7644bbea9a52"
+                        },
+                        {
+                            "description": "Symbol MCU4 非表示ピン 34 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "fdc43eef-d283-457e-94bc-7a445544c9bd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "no_connect_connected"
+                },
+                {
+                    "description": "シンボル 'LED_BRGK' が、ライブラリ 'Device' のコピーと一致しません",
+                    "items": [
+                        {
+                            "description": "シンボル D35 [LED_BRGK]",
+                            "pos": {
+                                "x": 1.27,
+                                "y": 1.0922
+                            },
+                            "uuid": "9f5e373a-bbd3-430a-9ccd-cc94624b4747"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "'未接続' タイプのピンが接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 非表示ピン 33 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "b9992b6e-1c60-4dc1-8c89-7644bbea9a52"
+                        },
+                        {
+                            "description": "Symbol MCU4 非表示ピン 34 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "fdc43eef-d283-457e-94bc-7a445544c9bd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "no_connect_connected"
+                },
+                {
+                    "description": "'未接続' タイプのピンが接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 非表示ピン 33 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "b9992b6e-1c60-4dc1-8c89-7644bbea9a52"
+                        },
+                        {
+                            "description": "Symbol MCU4 非表示ピン 34 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "fdc43eef-d283-457e-94bc-7a445544c9bd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "no_connect_connected"
+                },
+                {
+                    "description": "'未接続' タイプのピンが接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 非表示ピン 33 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "b9992b6e-1c60-4dc1-8c89-7644bbea9a52"
+                        },
+                        {
+                            "description": "Symbol MCU4 非表示ピン 34 [NC, 未配線, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.143
+                            },
+                            "uuid": "fdc43eef-d283-457e-94bc-7a445544c9bd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "no_connect_connected"
+                },
+                {
+                    "description": "未接続の配線終端",
+                    "items": [
+                        {
+                            "description": "水平ワイヤー, 長さ 0.0254 mm",
+                            "pos": {
+                                "x": 0.8509,
+                                "y": 0.5715
+                            },
+                            "uuid": "83bdc92f-4d64-44cd-a098-03aad3ddfd8d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                }
+            ]
+        },
+        {
+            "path": "/Mono_Dribbler_Unit/Low_Side_Current_Sense/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/01c53688-c3c5-4098-8cb1-7076c72bfd6c/226df0eb-272b-4d8a-9e6a-d196eca276c9",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit/Low_Side_Current_Sense1/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/01c53688-c3c5-4098-8cb1-7076c72bfd6c/936d36b9-b6a7-4b30-9ebf-106de9ae1b9f",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit/Low_Side_Current_Sense2/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/01c53688-c3c5-4098-8cb1-7076c72bfd6c/1754fd9d-f06d-4a63-8106-0e516498ff0d",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/01c53688-c3c5-4098-8cb1-7076c72bfd6c",
+            "violations": [
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 32 [PGND, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1684
+                            },
+                            "uuid": "90d5f025-52fd-41f9-aa4c-f60f05cb7b3c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET10 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.6858
+                            },
+                            "uuid": "cf4814fd-052d-45e4-b0a3-36f7312ea80a"
+                        },
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "電源入力ピンが電源出力ピンによって駆動されていない",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR017 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.4257,
+                                "y": 0.3048
+                            },
+                            "uuid": "4cd1d340-a40f-447c-9b4b-a7301f0b7b6f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "電源入力ピンが電源出力ピンによって駆動されていない",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR034 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.2479,
+                                "y": 1.0414
+                            },
+                            "uuid": "21b62706-c406-4e72-ae88-7721e4f95934"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "電源入力ピンが電源出力ピンによって駆動されていない",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR038 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.2479,
+                                "y": 1.2446
+                            },
+                            "uuid": "abd91376-2a8c-40e2-9ddf-0cdf1ba1c70c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "電源入力ピンが電源出力ピンによって駆動されていない",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR026 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.2733,
+                                "y": 1.4605
+                            },
+                            "uuid": "1daddc09-9087-45e2-bc49-d2e574c8c7ae"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        },
+        {
+            "path": "/Mono_Dribbler_Unit1/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/49f48e62-539f-411b-8925-0b0084105390",
+            "violations": [
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 32 [PGND, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1684
+                            },
+                            "uuid": "90d5f025-52fd-41f9-aa4c-f60f05cb7b3c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET10 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.6858
+                            },
+                            "uuid": "cf4814fd-052d-45e4-b0a3-36f7312ea80a"
+                        },
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/Mono_Dribbler_Unit1/Low_Side_Current_Sense2/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/49f48e62-539f-411b-8925-0b0084105390/1754fd9d-f06d-4a63-8106-0e516498ff0d",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit1/Low_Side_Current_Sense1/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/49f48e62-539f-411b-8925-0b0084105390/936d36b9-b6a7-4b30-9ebf-106de9ae1b9f",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit1/Low_Side_Current_Sense/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/49f48e62-539f-411b-8925-0b0084105390/226df0eb-272b-4d8a-9e6a-d196eca276c9",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit2/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/2a825334-bae1-4595-a946-248e1aa4e7b3",
+            "violations": [
+                {
+                    "description": "ピンが接続されていない",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 57 [PB6, 双方向, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 0.4064
+                            },
+                            "uuid": "d9d8addb-ce20-4c49-93bb-f640a3f0f2f6"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 32 [PGND, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1684
+                            },
+                            "uuid": "90d5f025-52fd-41f9-aa4c-f60f05cb7b3c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンが接続されていない",
+                    "items": [
+                        {
+                            "description": "Symbol D35 ピン 1 [BA, パッシブ, ライン]",
+                            "pos": {
+                                "x": 1.2192,
+                                "y": 1.0414
+                            },
+                            "uuid": "7af62904-da20-4428-851a-8e8527973546"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET10 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.6858
+                            },
+                            "uuid": "cf4814fd-052d-45e4-b0a3-36f7312ea80a"
+                        },
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "shuntGND3 と shuntN_C は、ともに同じ配線に接続されています; shuntGND3 をネットリスト用ラベルとして選択しました",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR042 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.2733,
+                                "y": 1.5621
+                            },
+                            "uuid": "e6771ffd-8f1e-4dfa-a7db-32407345b881"
+                        },
+                        {
+                            "description": "ラベル 'shuntN_C'",
+                            "pos": {
+                                "x": 2.1463,
+                                "y": 1.2446
+                            },
+                            "uuid": "ab55daa7-30e2-4d62-b7e5-94ded97cde8d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                },
+                {
+                    "description": "shuntGND1 と shuntN_A は、ともに同じ配線に接続されています; shuntGND1 をネットリスト用ラベルとして選択しました",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR030 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.2479,
+                                "y": 0.8382
+                            },
+                            "uuid": "9bdeeb07-1437-4406-b0e3-78dc639f23c8"
+                        },
+                        {
+                            "description": "ラベル 'shuntN_A'",
+                            "pos": {
+                                "x": 2.3749,
+                                "y": 0.8382
+                            },
+                            "uuid": "1ddfdbdb-18d8-47c7-8e4d-3721c70a5561"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                },
+                {
+                    "description": "shuntGND2 と shuntN_B は、ともに同じ配線に接続されています; shuntGND2 をネットリスト用ラベルとして選択しました",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR034 ピン 1 [電源入力, ライン]",
+                            "pos": {
+                                "x": 2.2479,
+                                "y": 1.0414
+                            },
+                            "uuid": "21b62706-c406-4e72-ae88-7721e4f95934"
+                        },
+                        {
+                            "description": "ラベル 'shuntN_B'",
+                            "pos": {
+                                "x": 2.3749,
+                                "y": 1.0414
+                            },
+                            "uuid": "03385848-3b27-4eb8-8c86-79a011639f94"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "multiple_net_names"
+                }
+            ]
+        },
+        {
+            "path": "/Mono_Dribbler_Unit2/Low_Side_Current_Sense2/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/2a825334-bae1-4595-a946-248e1aa4e7b3/1754fd9d-f06d-4a63-8106-0e516498ff0d",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit2/Low_Side_Current_Sense1/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/2a825334-bae1-4595-a946-248e1aa4e7b3/936d36b9-b6a7-4b30-9ebf-106de9ae1b9f",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit2/Low_Side_Current_Sense/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/2a825334-bae1-4595-a946-248e1aa4e7b3/226df0eb-272b-4d8a-9e6a-d196eca276c9",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit3/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/1a3a8f6e-480e-480c-9983-0b0013ec66fb",
+            "violations": [
+                {
+                    "description": "ピンのタイプ 電源出力 と 電源出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol MCU4 ピン 32 [PGND, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1684
+                            },
+                            "uuid": "90d5f025-52fd-41f9-aa4c-f60f05cb7b3c"
+                        },
+                        {
+                            "description": "Symbol MCU4 ピン 65 [VSS, 電源出力, ライン]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 1.1938
+                            },
+                            "uuid": "791156f9-37ab-4519-a5ce-3873b0ff611c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET10 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.6858
+                            },
+                            "uuid": "cf4814fd-052d-45e4-b0a3-36f7312ea80a"
+                        },
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "ピンのタイプ 出力 と 出力 が接続されています",
+                    "items": [
+                        {
+                            "description": "Symbol FET11 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 0.889
+                            },
+                            "uuid": "53d63071-94f6-4fee-bf81-799551353fc5"
+                        },
+                        {
+                            "description": "Symbol FET12 ピン 6 [D1, 出力, ライン]",
+                            "pos": {
+                                "x": 2.0066,
+                                "y": 1.0922
+                            },
+                            "uuid": "2fac11f1-09be-450e-8e45-e645bed41b2a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/Mono_Dribbler_Unit3/Low_Side_Current_Sense2/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/1a3a8f6e-480e-480c-9983-0b0013ec66fb/1754fd9d-f06d-4a63-8106-0e516498ff0d",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit3/Low_Side_Current_Sense1/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/1a3a8f6e-480e-480c-9983-0b0013ec66fb/936d36b9-b6a7-4b30-9ebf-106de9ae1b9f",
+            "violations": []
+        },
+        {
+            "path": "/Mono_Dribbler_Unit3/Low_Side_Current_Sense/",
+            "uuid_path": "/b60d34e1-e978-4abb-befd-6af7b603dc53/1a3a8f6e-480e-480c-9983-0b0013ec66fb/226df0eb-272b-4d8a-9e6a-d196eca276c9",
+            "violations": []
+        }
+    ],
+    "source": "WheelDriver_V26_4_1.kicad_sch"
+}
